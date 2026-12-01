@@ -89,9 +89,15 @@
     }
     .model-card.hl { border-color: var(--accent); background: var(--accent-lt); }
     .tier { font-size: 0.76em; color: var(--text-2); margin: 0.15em 0 0.22em 0; }
+    .dim-tier { color: #A8A298; }
     .pill {
       display: inline-block; background: var(--accent); color: #fff;
       font-weight: 600; border-radius: 5px; padding: 0.05em 0.42em; font-size: 0.95em;
+    }
+    .pill.neon {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 0 0 3px var(--accent-lt), 0 2px 8px rgba(139,38,53,0.28);
+      padding: 0.08em 0.52em; font-size: 1.02em;
     }
     .callout {
       margin-top: 0.75em; padding: 0.55em 0.9em; border-left: 4px solid var(--accent);
@@ -184,14 +190,14 @@
   <div class="slides">
 
     <!-- 1. Title -->
-    <section class="split-section">
+    <section data-cid="s-0f3d6bef" class="split-section">
       <div class="split">
         <div class="split-art"><img src="assets/title.png" alt="A human hand and a machine hand over shared research files"></div>
         <div class="split-copy">
-          <p class="marker">ReproHack Münster · Wednesday 2 December, 11:30 CET</p>
-          <h1>Working with AI</h1>
-          <p class="lead">Robustness checks, interacting models, and taking responsibility</p>
-          <p class="small quiet" style="margin-top:1em;">Lukas Wallrich, Birkbeck, University of London</p>
+          <p data-cid="e-a3f3a3d1" class="marker">ReproHack Münster · Wednesday 2 December, 11:30 CET</p>
+          <h1 data-cid="e-54da1516">Working with AI</h1>
+          <p data-cid="e-cfd68e8f" class="lead">Robustness checks, interacting models, and taking responsibility</p>
+          <p data-cid="e-23df2f35" class="small quiet" style="margin-top:1em;">Lukas Wallrich, Birkbeck, University of London</p>
         </div>
       </div>
       <aside class="notes">
@@ -201,15 +207,15 @@
     </section>
 
     <!-- 2. Plan -->
-    <section class="pad">
-      <p class="marker">The next 60 minutes</p>
-      <h2>Plan</h2>
+    <section data-cid="s-9ce8d176" class="pad">
+      <p data-cid="e-0a96d566" class="marker">The next 60 minutes</p>
+      <h2 data-cid="e-20ea3015">Plan</h2>
       <div class="turns timeline">
-        <div class="turn"><span class="tool">Starting line</span><span class="res">Computational reproduction is largely solved (ReproAI); robustness is still open.</span></div>
-        <div class="turn"><span class="tool">Agents</span><span class="res">How coding agents work, which models to run, and why several threads beat one.</span></div>
-        <div class="turn"><span class="tool">Case C</span><span class="res">Four single agents vs. three aligned models on a 2026 paper.</span></div>
-        <div class="turn"><span class="tool">This week</span><span class="res">Process, disclosures, cross-feedback, and taking responsibility.</span></div>
-        <div class="turn"><span class="tool">Zoom out</span><span class="res">Redundant, slop, or the next level — then questions before lunch.</span></div>
+        <div class="turn"><span data-cid="e-e638ddc3" class="tool">Starting POINT</span><span data-cid="e-77642037" class="res">Computational reproduction is largely solved (ReproAI); robustness is still open.</span></div>
+        <div class="turn"><span data-cid="e-c6f756ea" class="tool">Agents</span><span data-cid="e-075b06f3" class="res">How coding agents work, which models to run, and why several threads beat one.</span></div>
+        <div class="turn"><span data-cid="e-d360774a" class="tool">Case STUDY</span><span data-cid="e-18d6afc4" class="res">Two approaches to assessing a 2026 paper.</span></div>
+        <div class="turn"><span data-cid="e-6ffa7b0d" class="tool">This week</span><span data-cid="e-ac30839d" class="res">Process, disclosures, cross-feedback, and taking responsibility.</span></div>
+        <div class="turn"><span data-cid="e-f78003cd" class="tool">Bigger picture</span><span data-cid="e-862155c4" class="res">Replacement, a slop deluge, or a level up?</span></div>
       </div>
       <aside class="notes">
         11:31 (1 min). Clock (60–65 min, runs into lunch): 11:30–11:36 opening & ReproAI; 11:36–11:49 agents, models, T3 Code & memorisation;
@@ -219,22 +225,22 @@
     </section>
 
     <!-- 3. Starting line: Computational vs Robustness -->
-    <section class="pad">
-      <p class="marker">Where this ReproHack starts</p>
-      <h2>Computational reproduction is largely solved</h2>
+    <section data-cid="s-bdf500a1" class="pad">
+      <p data-cid="e-db940886" class="marker">Where this ReproHack starts</p>
+      <h2 data-cid="e-8f8a404e">Computational reproduction is largely solved</h2>
       <div class="cols" style="margin-top:0.5em;">
-        <div class="card">
-          <div class="label">Computational reproduction · ReproAI</div>
-          <p class="small" style="margin:0;">Coding agents match or beat human audits: <strong>86%</strong> agreement on 340 claims, right in most disagreements <cite key="inbar2026" parens></cite>; <strong>234 of 254</strong> accessible packages reproduced (92.1%) <cite key="xu2026" parens></cite>.</p>
-          <p class="small" style="margin:0.5em 0 0 0;">Every team here starts with a <strong>ReproAI</strong> report instead of spending Day 1 on broken paths.</p>
+        <div data-cid="e-2ec6f2ed" class="card fragment" data-fragment-index="0">
+          <div data-cid="e-b9e3ee27" class="label">Computational reproduction · ReproAI</div>
+          <p data-cid="e-68f38cb2" class="small" style="margin:0;">Coding agents match or beat human audits: <strong>86%</strong> agreement on 340 claims, right in most disagreements <cite key="inbar2026" parens></cite>; <strong>234 of 254</strong> accessible packages reproduced (92.1%) <cite key="xu2026" parens></cite>.</p>
+          <p data-cid="e-01b20abc" class="small" style="margin:0.5em 0 0 0;">Every team here starts with a <strong>ReproAI</strong> report instead of spending Day 1 on broken paths.</p>
         </div>
-        <div class="card accent">
-          <div class="label">Analytical robustness · still open</div>
-          <p class="small" style="margin:0;">Across independent human reanalyses of the same data, only <strong>34%</strong> gave very similar results <cite key="aczel2026" parens></cite>.</p>
-          <p class="small" style="margin:0.5em 0 0 0;">Deciding which alternative choices are defensible, and what the spread means, is where humans and AI still diverge.</p>
+        <div data-cid="e-baf71efa" class="card accent fragment" data-fragment-index="1">
+          <div data-cid="e-ecb0a10e" class="label">Analytical robustness · the real problem</div>
+          <p data-cid="e-525644a9" class="small" style="margin:0;">Even across independent <em>human</em> reanalyses of the same data, only <strong>34%</strong> gave very similar results <cite key="aczel2026" parens></cite>.</p>
+          <p data-cid="e-11b6acbf" class="small" style="margin:0.5em 0 0 0;">Whether AI can help us test robustness well &mdash; and how cyborg teams compare with humans &mdash; is what this week explores.</p>
         </div>
       </div>
-      <p class="tiny" style="margin-top:0.7em;">Also: <cite key="kohler2026"></cite> (91% sign match among reproduced coefficients from structured methods and original data). Earlier chatbot-era autonomous runs lagged badly <cite key="brodeur2026" parens></cite>.</p>
+      <p data-cid="e-bc79f247" class="tiny fragment" data-fragment-index="2" style="margin-top:0.7em;">Note: this needs agents. Earlier chatbot-era autonomous runs lagged badly <cite key="brodeur2026" parens></cite>.</p>
       <aside class="notes">
         11:32 (4 min). Contrast Brodeur et al. (2026, PNAS): with earlier setups, human-only (~94%) and AI-assisted (~91%) beat
         autonomous AI-led (37%). With coding agents executing R/Stata/Python directly, Inbar & Tannenbaum (2026) reached 86% agreement
@@ -247,12 +253,12 @@
     </section>
 
     <!-- 4. Section: working with coding agents -->
-    <section class="split-section">
+    <section data-cid="s-14f5e551" class="split-section">
       <div class="split">
         <div class="split-copy">
-          <p class="marker">How coding agents work</p>
-          <h2>From chat to interacting threads</h2>
-          <p class="lead quiet">The tool loop, which models to run, and why several threads catch what one misses.</p>
+          <p data-cid="e-992cf911" class="marker"><br></p>
+          <h2 data-cid="e-c18fdc93">From chat to <br>interacting threads</h2>
+          <p data-cid="e-c1d94f95" class="lead quiet"><br></p>
         </div>
         <div class="split-art"><img src="assets/genie.png" alt="A genie rising from a lamp"></div>
       </div>
@@ -263,35 +269,35 @@
     </section>
 
     <!-- 5. How an agent works -->
-    <section class="pad">
-      <p class="marker">How an agent works</p>
-      <h2 style="margin-bottom:0.7em;">Getting AI to run in circles</h2>
+    <section data-cid="s-4763dc9e" class="pad">
+      <p data-cid="e-13fbdcb3" class="marker">How an agent works</p>
+      <h2 data-cid="e-4c874a79" style="margin-bottom:0.7em;">Getting AI to run in circles</h2>
       <div class="flow" style="margin-top:1.2em;">
-        <span class="endcap fragment" data-fragment-index="0">your<br>goal&nbsp;&rsaquo;</span>
-        <div class="node brain fragment" data-fragment-index="1">
-          <div class="nt">LLM</div>
-          <div class="ns">proposes the<br>next command</div>
+        <span data-cid="e-e0f724c1" class="endcap fragment" data-fragment-index="0">your<br>goal&nbsp;&rsaquo;</span>
+        <div data-cid="e-e4ea1f37" class="node brain fragment" data-fragment-index="1">
+          <div data-cid="e-804cef92" class="nt">LLM</div>
+          <div data-cid="e-8ea0c414" class="ns">proposes the<br>next command</div>
         </div>
         <div class="wires">
-          <div class="wire fragment" data-fragment-index="2"><span class="ar">&mdash;&mdash;&rsaquo;</span> <b>command</b> &nbsp;<span class="quiet">&ldquo;Rscript model.R&rdquo;</span></div>
-          <div class="wire fragment" data-fragment-index="4"><span class="ar">&lsaquo;&mdash;&mdash;</span> <b>result</b> &nbsp;<span class="quiet">&ldquo;coefficient table&rdquo;</span></div>
+          <div class="wire fragment" data-fragment-index="2"><span data-cid="e-eb348bde" class="ar">&mdash;&mdash;&rsaquo;</span> <b>command</b> &nbsp;<span data-cid="e-20fbf1dc" class="quiet">&ldquo;Rscript model.R&rdquo;</span></div>
+          <div class="wire fragment" data-fragment-index="4"><span data-cid="e-20f4dc04" class="ar">&lsaquo;&mdash;&mdash;</span> <b>result</b> &nbsp;<span data-cid="e-b604d124" class="quiet">&ldquo;coefficient table&rdquo;</span></div>
         </div>
-        <div class="node fragment" data-fragment-index="3">
-          <div class="nt">Your machine</div>
-          <div class="ns">runs it, sends<br>back the result</div>
+        <div data-cid="e-8301230d" class="node fragment" data-fragment-index="3">
+          <div data-cid="e-3bb7df69" class="nt">Your machine</div>
+          <div data-cid="e-2f85cfdf" class="ns">runs it, sends<br>back the result</div>
         </div>
-        <span class="endcap fragment" data-fragment-index="6">&rsaquo;&nbsp;final<br>answer</span>
+        <span data-cid="e-5ed41bf6" class="endcap fragment" data-fragment-index="6">&rsaquo;&nbsp;final<br>answer</span>
       </div>
-      <p class="loopnote fragment" data-fragment-index="5" style="margin-top:1.1em;"><span class="ar">&#8635;</span> repeat until the goal is met. The LLM only ever <em>writes text</em>; your machine does the doing.</p>
+      <p data-cid="e-1aaf2ce8" class="loopnote fragment" data-fragment-index="5" style="margin-top:1.1em;"><span class="ar">&#8635;</span> repeat until the goal is met. The LLM only ever <em>writes text</em>; your machine does the doing.</p>
       <div class="fragment" data-fragment-index="7" style="margin-top:1.3em;">
-        <p class="label" style="text-align:center; margin-bottom:0.5em;">Tools it can call</p>
+        <p data-cid="e-e692526e" class="label" style="text-align:center; margin-bottom:0.5em;">Tools it can call</p>
         <div class="chips">
-          <span class="chip"><b>read</b> part of a file</span>
-          <span class="chip"><b>search</b> the web</span>
-          <span class="chip"><b>search</b> your files</span>
-          <span class="chip"><b>edit</b> a file</span>
-          <span class="chip"><b>run</b> code</span>
-          <span class="chip"><b>ask</b> you a question</span>
+          <span data-cid="e-3a5b6926" class="chip"><b>read</b> part of a file</span>
+          <span data-cid="e-1104b76d" class="chip"><b>search</b> the web</span>
+          <span data-cid="e-76acbdb8" class="chip"><b>search</b> your files</span>
+          <span data-cid="e-ef57abb3" class="chip"><b>edit</b> a file</span>
+          <span data-cid="e-ec4f9dfb" class="chip"><b>run</b> code</span>
+          <span data-cid="e-24ed1076" class="chip"><b>ask</b> you a question</span>
         </div>
       </div>
       <aside class="notes">
@@ -301,33 +307,33 @@
     </section>
 
     <!-- 6. Models -->
-    <section class="pad">
-      <p class="marker">Models · December 2026</p>
-      <h2>Default to Opus, Sol, or Neon</h2>
+    <section data-cid="s-b9251e0e" class="pad">
+      <p data-cid="e-f5edd4e1" class="marker">Models · December 2026</p>
+      <h2 data-cid="e-3ee0f992">Default to Opus, Sol, or Neon</h2>
       <div class="models">
-        <div class="model-card">
-          <div class="label">Anthropic · Claude / Claude Code</div>
-          <p class="tier">Haiku &rarr; Sonnet &rarr; <span class="pill">Opus 5.5</span> &rarr; Fable</p>
-          <p class="tiny" style="margin:0;">Code reading, nuance, prose.</p>
+        <div data-cid="e-3486f170" class="model-card">
+          <div data-cid="e-0a969af6" class="label">Anthropic · Claude / Claude Code</div>
+          <p data-cid="e-81e6c4aa" class="tier">Haiku &rarr; Sonnet &rarr; <span data-cid="e-71df8e73" class="pill">Opus 5.5</span> &rarr; Fable</p>
+          <p data-cid="e-82a23dc4" class="tiny" style="margin:0;">Code reading, nuance, prose.</p>
         </div>
-        <div class="model-card">
-          <div class="label">OpenAI · ChatGPT / Codex</div>
-          <p class="tier">Luna / Terra &rarr; <span class="pill">GPT-6.2 Sol</span> &rarr; Astra</p>
-          <p class="tiny" style="margin:0;">Structured checks, statistical code.</p>
+        <div data-cid="e-722d56a3" class="model-card">
+          <div data-cid="e-e4789f7d" class="label">OpenAI · ChatGPT / Codex</div>
+          <p data-cid="e-45e54e86" class="tier">Luna / Terra &rarr; <span data-cid="e-4953ab9d" class="pill">GPT-6.2 Sol</span> &rarr; Astra</p>
+          <p data-cid="e-8b4ece22" class="tiny" style="margin:0;">Structured checks, statistical code.</p>
         </div>
-        <div class="model-card hl">
-          <div class="label">Google · Gemini 4</div>
-          <p class="tier">Hydrogen &rarr; <span class="pill">Gemini 4 Neon</span> &rarr; Carbon</p>
-          <p class="tiny" style="margin:0;">Long context, coordination, review.</p>
+        <div data-cid="e-46028562" class="model-card">
+          <div data-cid="e-ee3f9b9b" class="label">Google · Gemini 4</div>
+          <p data-cid="e-7ab0d67d" class="tier"><span class="dim-tier">Hydrogen &rarr;</span> <span data-cid="e-19ec08c7" class="pill neon">Gemini 4 Neon</span> <span class="dim-tier">&rarr; Carbon</span></p>
+          <p data-cid="e-7fcb348c" class="tiny" style="margin:0;">Long context, coordination, review.</p>
         </div>
-        <div class="model-card">
-          <div class="label">DeepSeek · open-weights</div>
-          <p class="tier">DeepSeek V4 Flash</p>
-          <p class="tiny" style="margin:0;">Available in Münster via <strong>uniGPT</strong>.</p>
+        <div data-cid="e-6f275ee8" class="model-card">
+          <div data-cid="e-66794673" class="label">open-weights</div>
+          <p data-cid="e-3c48d457" class="tier">DeepSeek V4 Flash</p>
+          <p data-cid="e-06d52276" class="tiny" style="margin:0;">Available in Münster via <strong>uniGPT</strong>.</p>
         </div>
       </div>
-      <div class="callout">
-        <strong>95% of threads</strong> should run at the <strong>Opus / Sol / Neon</strong> level. Use other tiers only for exceptional subthreads, generally triggered by the agent itself.
+      <div data-cid="e-19a7dbba" class="callout">
+I run <strong>95% of threads</strong> at the <strong>Opus / Sol / Neon</strong> level. Higher models only for reviews, lower models for large-scale processing, generally triggered by the agent itself. (Lower tiers can save quota.)
       </div>
       <aside class="notes">
         11:39 (4 min). Do not hand-route everyday research threads down to cheap models: skimping on tier is false economy when
@@ -339,21 +345,21 @@
     </section>
 
     <!-- 7. Multi-model & multi-thread interaction (T3 Code) -->
-    <section class="pad">
-      <p class="marker">Beyond one chat · T3 Code</p>
-      <h2>Why several models and threads beat one</h2>
+    <section data-cid="s-a925b220" class="pad">
+      <p data-cid="e-cb0a3c0f" class="marker">Beyond one chat · T3 Code</p>
+      <h2 data-cid="e-7ab4c616">Why several models and threads beat one</h2>
       <div class="cols three" style="margin-top:0.55em;">
-        <div class="card">
-          <div class="label">Different blind spots</div>
-          <p class="small" style="margin:0;">On a 100-error peer-review benchmark, the best single setup caught <strong>71</strong>; pooling all 14 reached <strong>93</strong> <cite key="litvak2026" parens></cite>.</p>
+        <div data-cid="e-bb97b949" class="card fragment" data-fragment-index="0">
+          <div data-cid="e-2ff28e6f" class="label">Different blind spots</div>
+          <p data-cid="e-93c38086" class="small" style="margin:0;">On a 100-error peer-review benchmark, the best single setup caught <strong>71</strong>; pooling all 14 reached <strong>93</strong> <cite key="litvak2026" parens></cite>.</p>
         </div>
-        <div class="card">
-          <div class="label">Fresh threads audit</div>
-          <p class="small" style="margin:0;">Never ask the thread that wrote the script to mark its own homework. A clean thread is far more sceptical.</p>
+        <div data-cid="e-03c00ea3" class="card fragment" data-fragment-index="1">
+          <div data-cid="e-67794e7b" class="label">Fresh threads audit</div>
+          <p data-cid="e-09dc03af" class="small" style="margin:0;">Don't ask the thread that wrote the script to mark its own homework. A clean thread is far more sceptical.</p>
         </div>
-        <div class="card accent">
-          <div class="label">T3 Code in practice</div>
-          <p class="small" style="margin:0;">One open-source workspace (<a href="https://t3.codes" target="_blank">t3.codes</a>) where <strong>Neon</strong>, <strong>Opus</strong>, and <strong>Sol</strong> critique each other's plans, code, and verdicts.</p>
+        <div data-cid="e-fdbf2a7b" class="card accent fragment" data-fragment-index="2">
+          <div data-cid="e-bc53383e" class="label">T3 Code in practice</div>
+          <p data-cid="e-751756d7" class="small" style="margin:0;">One open-source workspace (<a data-cid="e-de1ee57a" href="https://t3.codes" target="_blank">t3.codes</a>) where <strong>model families</strong> critique each other's plans, code, and verdicts - you bring subscriptions.</p>
         </div>
       </div>
       <aside class="notes">
@@ -364,20 +370,20 @@
     </section>
 
     <!-- 8. Memorisation (+ brief data-safety note) -->
-    <section class="pad">
-      <p class="marker">Before we look at a real case</p>
-      <h2>Famous papers are already memorised</h2>
+    <section data-cid="s-b3132dd2" class="pad">
+      <p data-cid="e-f1edf52b" class="marker">Before we look at a real case</p>
+      <h2 data-cid="e-efb88827">Famous papers are already memorised</h2>
       <div class="cols" style="margin-top:0.5em;">
-        <div class="card">
-          <div class="label">Asked from memory: no files, no web</div>
-          <p class="small" style="margin:0;">Agents already recalled Silberzahn et al.'s spread (29 teams, OR 0.89–2.93) and the post-1979 critique of Jung et al.'s hurricane study.</p>
+        <div data-cid="e-ff1cd8e6" class="card">
+          <div data-cid="e-28a50195" class="label">Asked from memory: no files, no web</div>
+          <p data-cid="e-12322092" class="small" style="margin:0;">Agents already recalled Silberzahn et al.'s spread (29 teams, OR 0.89–2.93) and the post-1979 critique of Jung et al.'s hurricane study.</p>
         </div>
-        <div class="card accent">
-          <div class="label">What this means for tests</div>
-          <p class="small" style="margin:0;">On famous papers, a robustness check can reflect recall rather than insight. Use recent work, demand source anchors, and block critique searches.</p>
+        <div data-cid="e-9e0f98c4" class="card accent">
+          <div data-cid="e-24ad923c" class="label">What this means in practice</div>
+          <p data-cid="e-9ba5059f" class="small" style="margin:0;">On famous papers, a robustness check can reflect recall rather than insight. (Matters more for benchmarks than real work.)</p>
         </div>
       </div>
-      <div class="callout" style="margin-top:0.75em;">
+      <div data-cid="e-bfcd8638" class="callout" style="margin-top:0.75em;">
         <strong>Data safety:</strong> open datasets (like this week's targets) are safe. Never put identifiable participant data into a commercial agent without a DPA, ethics approval, or an institutional host such as <strong>uniGPT</strong>.
       </div>
       <aside class="notes">
@@ -387,22 +393,22 @@
     </section>
 
     <!-- 9. Case C intro -->
-    <section class="pad">
-      <p class="marker">Case C · published January 2026</p>
-      <h2>Does researchers' ideology shape their findings?</h2>
-      <p style="margin-top:0.4em;"><strong>71 teams</strong> in a many-analysts study of immigration and support for social policy produced <strong>1,253</strong> estimates <cite key="breznau2022" parens></cite>.</p>
+    <section data-cid="s-846faf4c" class="pad">
+      <p data-cid="e-bcd4947a" class="marker">Case C · published January 2026</p>
+      <h2 data-cid="e-561671ab">Does researchers' ideology shape their findings?</h2>
+      <p data-cid="e-14650945" style="margin-top:0.4em;"><strong>71 teams</strong> in a many-analysts study of immigration and support for social policy produced <strong>1,253</strong> estimates <cite key="breznau2022" parens></cite>.</p>
       <div class="cols" style="margin-top:0.5em;">
-        <div class="card">
-          <p class="statline" style="margin:0;"><span class="big">+0.085</span></p>
-          <p class="small quiet" style="margin:0.2em 0 0 0;">pro- minus anti-immigration teams' estimates (p = .008)</p>
+        <div data-cid="e-176f802a" class="card">
+          <p class="statline" style="margin:0;"><span data-cid="e-7ae1ca45" class="big">+0.085</span></p>
+          <p data-cid="e-77685101" class="small quiet" style="margin:0.2em 0 0 0;">pro- minus anti-immigration teams' estimates (p = .008)</p>
         </div>
-        <div class="card">
-          <p class="statline" style="margin:0;"><span class="big">+0.011</span></p>
-          <p class="small quiet" style="margin:0.2em 0 0 0;">per point of team pro-immigration sentiment (p = .06, tested at 10%)</p>
+        <div data-cid="e-c0ba215f" class="card">
+          <p class="statline" style="margin:0;"><span data-cid="e-39d7ce31" class="big">+0.011</span></p>
+          <p data-cid="e-d5f52d7d" class="small quiet" style="margin:0.2em 0 0 0;">per point of team pro-immigration sentiment (p = .06, tested at 10%)</p>
         </div>
       </div>
-      <p class="small quiet" style="margin-top:0.75em;">Agents received the authors' replication package as published and were told not to search for comments or critiques.</p>
-      <p class="tiny" style="margin-top:0.5em;"><cite key="borjas2026"></cite>, <em>Science Advances</em>, 12(1), eadz7173.</p>
+      <p data-cid="e-94061b60" class="small quiet" style="margin-top:0.75em;">Agents received the authors' replication package as published and were told not to search for comments or critiques.</p>
+      <p data-cid="e-80c25d28" class="tiny" style="margin-top:0.5em;"><cite key="borjas2026"></cite>, <em>Science Advances</em>, 12(1), eadz7173.</p>
       <aside class="notes">
         11:49 (2 min). Published January 2026: in September memory probes, no agent could recall its estimates or any critique.
         Do not mention Auspurg & Brüderl or the multi-model run yet — let pairs inspect the two single-agent reports first.
@@ -410,17 +416,17 @@
     </section>
 
     <!-- 10. Case C: Four single agents + Room task (unspoiled) -->
-    <section class="pad">
-      <p class="marker">Case C · four single-agent runs (Sept 2026)</p>
-      <h2>Same replication package, four verdicts</h2>
+    <section data-cid="s-ec1aa8f3" class="pad">
+      <p data-cid="e-711cb45b" class="marker">Case C · four single-agent runs (Sept 2026)</p>
+      <h2 data-cid="e-e9034b8a">Same replication package, four verdicts</h2>
       <table class="grid">
-        <tr><th></th><th>Opus 5.5</th><th>GPT-6 Astra</th><th>GPT-6 Sol</th><th>DeepSeek Flash</th></tr>
-        <tr><td>Reproduced Table 1</td><td>all 9 columns</td><td>all 9 columns</td><td>all 9 columns</td><td>all 9 columns</td></tr>
-        <tr><td>Verdict</td><td>&ldquo;weaker than Table 1 suggests&rdquo;</td><td>&ldquo;depends on defensible choices&rdquo;</td><td>&ldquo;depends on reasonable choices&rdquo;</td><td>&ldquo;holds up&rdquo;</td></tr>
+        <tr><th></th><th data-cid="e-bd27d3d2">Opus 5.5</th><th data-cid="e-bebf5d8b">GPT-6 Astra</th><th data-cid="e-c70cbebe">GPT-6 Sol</th><th data-cid="e-2ac7e38a">DeepSeek Flash</th></tr>
+        <tr><td data-cid="e-73db3b6c">Reproduced Table 1</td><td data-cid="e-eac4d8df">all 9 columns</td><td data-cid="e-b1537dcc">all 9 columns</td><td data-cid="e-5ee02ca6">all 9 columns</td><td data-cid="e-06259bd8">all 9 columns</td></tr>
+        <tr><td data-cid="e-b3905829">Verdict</td><td data-cid="e-7f2c6fae">&ldquo;weaker than Table 1 suggests&rdquo;</td><td data-cid="e-4afb9915">&ldquo;depends on defensible choices&rdquo;</td><td data-cid="e-78bdf35f">&ldquo;depends on reasonable choices&rdquo;</td><td data-cid="e-54153447">&ldquo;holds up&rdquo;</td></tr>
       </table>
-      <div class="task-box">
-        <div class="task-copy">
-          <strong>Try this in pairs (8 min, no agent needed):</strong> open <a href="../reports/ideology-claude/report.html" target="_blank">Opus 5.5</a> and <a href="../reports/ideology-deepseek/report.html" target="_blank">DeepSeek Flash</a> via <a href="https://lukaswallrich.github.io/ai-repro-hack/" target="_blank"><strong>lukaswallrich.github.io/ai-repro-hack</strong></a>. Where did their checks agree, why did their verdicts diverge, and which coding oddity would <em>you</em> test next?
+      <div data-cid="e-520e636c" class="task-box">
+        <div data-cid="e-a3d3b635" class="task-copy">
+          <strong>Try this in pairs (8 min, no agent needed):</strong> open <a data-cid="e-40068fca" href="../reports/ideology-claude/report.html" target="_blank">Opus 5.5</a> and <a data-cid="e-6c2fb9c7" href="../reports/ideology-deepseek/report.html" target="_blank">DeepSeek Flash</a> via <a href="https://lukaswallrich.github.io/ai-repro-hack/" target="_blank"><strong>lukaswallrich.github.io/ai-repro-hack</strong></a>. Where did their checks agree, why did their verdicts diverge, and which coding oddity would <em>you</em> test next?
         </div>
         <img class="qr-sm" src="assets/qr_materials.png" alt="QR code for lukaswallrich.github.io/ai-repro-hack">
       </div>
@@ -434,14 +440,14 @@
     </section>
 
     <!-- 11. Case C: What human replicators found -->
-    <section class="pad">
-      <p class="marker">Case C · what human replicators found</p>
-      <h2>Two agents saw the problem. None ran the check.</h2>
+    <section data-cid="s-a064f09c" class="pad">
+      <p data-cid="e-6fc158f4" class="marker">Case C · what human replicators found</p>
+      <h2 data-cid="e-479e56f8">Two agents saw the problem. None ran the check.</h2>
       <ul class="small" style="margin-top:0.35em;">
-        <li>Four discipline codes each hold one team. Their fixed effects absorb <strong>80 estimates</strong> from four teams whose results collectively cut against the hypothesis <cite key="auspurg2026" parens></cite>.</li>
-        <li>Merge those four codes, and the per-point slope falls from 0.011 (p = .06) to 0.001 (p = .94); the pro&ndash;anti contrast falls from 0.085 (p = .008) to 0.044 (p = .23, my calculation).</li>
-        <li>Dropping weights, or using the original study's standardised estimates, also removes the per-point effect.</li>
-        <li>The authors reply that their discipline coding is a theory-driven choice <cite key="borjas2026reply" parens></cite>.</li>
+        <li data-cid="e-ba206851">Four discipline codes each hold one team. Their fixed effects absorb <strong>80 estimates</strong> from four teams whose results collectively cut against the hypothesis <cite key="auspurg2026" parens></cite>.</li>
+        <li data-cid="e-8837e8c2">Merge those four codes, and the per-point slope falls from 0.011 (p = .06) to 0.001 (p = .94); the pro&ndash;anti contrast falls from 0.085 (p = .008) to 0.044 (p = .23, my calculation).</li>
+        <li data-cid="e-0cef4502">Dropping weights, or using the original study's standardised estimates, also removes the per-point effect.</li>
+        <li data-cid="e-2f812b69">The authors reply that their discipline coding is a theory-driven choice <cite key="borjas2026reply" parens></cite>.</li>
       </ul>
       <aside class="notes">
         12:01 (3 min). Opus 5.5 and GPT-6 Astra both noticed the four single-team discipline cells (Opus even noted "the paper does not
@@ -451,86 +457,89 @@
     </section>
 
     <!-- 12. Case C: Multi-model aligned run -->
-    <section class="pad">
-      <p class="marker">Case C · multi-model run (Neon + Opus 5.5 + Sol 6.2)</p>
-      <h2>What three aligned models caught</h2>
-      <ul class="small" style="margin-top:0.25em;">
-        <li><strong>Matched the human replicators:</strong> those 4 singleton teams explain <strong>72&ndash;77%</strong> of the mean-AME jump from discipline controls; non-singleton controls + small-sample SEs halve the pro&ndash;anti gap (+0.085 &rarr; +0.041, p = .25) and zero the slope (&minus;0.001, p = .96).</li>
-        <li><strong>Caught its own weighting bug:</strong> Opus and Sol spotted a missing grouping variable in Neon's R script, moving a tail check from p = .039 to p = .205.</li>
-        <li><strong>Stopped itself overclaiming:</strong> Opus flagged sensitivity to one partial-response team (gap +0.060, p = .060), keeping the clean benchmark <strong>inconclusive</strong> rather than null.</li>
+    <section data-cid="s-2eeb596b" class="pad">
+      <p data-cid="e-92aa1cc9" class="marker">Case C · multi-model run (Neon + Opus 5.5 + Sol 6.2)</p>
+      <h2 data-cid="e-e8466741">What three aligned models caught</h2>
+      <p class="small quiet" style="margin:-0.2em 0 0.4em 0;"><strong>Setup:</strong> one <strong>Neon</strong> (xhigh) thread in T3 Code, told to align each of 4 stages with fresh <strong>Opus 5.5</strong> and <strong>Sol 6.2</strong> subthreads (8 reviews; ~<strong>$17</strong> at API list rates, heavily subsidised under subscriptions).</p>
+      <ul class="small" style="margin-top:0.2em;">
+        <li data-cid="e-04c14b5c"><strong>Matched the human replicators:</strong> those 4 singleton teams explain <strong>72&ndash;77%</strong> of the mean-AME jump from discipline controls; non-singleton controls + small-sample SEs halve the pro&ndash;anti gap (+0.085 &rarr; +0.041, p = .25) and zero the slope (&minus;0.001, p = .96).</li>
+        <li data-cid="e-37bd35e6"><strong>Caught its own weighting bug:</strong> Opus and Sol spotted a missing grouping variable in Neon's R script, moving a tail check from p = .039 to p = .205.</li>
+        <li data-cid="e-0ff36718"><strong>Stopped itself overclaiming:</strong> Opus flagged sensitivity to one partial-response team (gap +0.060, p = .060), keeping the clean benchmark <strong>inconclusive</strong> rather than null.</li>
       </ul>
-      <div class="callout" style="margin-top:0.55em; font-size:0.72em;">
-        <strong>The warning &mdash; valid bloat:</strong> 1,604 lines of R, 393 robustness rows, 40 KB report. Undirected AI builds an exhaustive dossier; <strong>human taste</strong> is needed in scoping and editing.
+      <div data-cid="e-1285e6e5" class="callout" style="margin-top:0.45em; font-size:0.7em;">
+        <strong>However, valid does not mean digestible:</strong> 1,604 lines of R, 393 robustness rows, 40 KB report. Undirected AI builds an exhaustive dossier; <strong>human taste</strong> is needed in scoping and editing.
       </div>
-      <p class="tiny" style="margin-top:0.45em;">4 steps, 8 cross-model reviews, blinded to earlier runs and critiques. <a href="../reports/ideology-multimodel/report.html" target="_blank">Report</a> · <a href="../reports/ideology-multimodel/alignment_log.html" target="_blank">Alignment log</a></p>
+      <p data-cid="e-64fc6cdd" class="tiny" style="margin-top:0.4em;">Blinded to earlier runs and critiques. <a data-cid="e-560d71db" href="../reports/ideology-multimodel/report.html" target="_blank">Report</a> · <a data-cid="e-9095bee8" href="../reports/ideology-multimodel/alignment_log.html" target="_blank">Step-by-step model review log</a></p>
       <aside class="notes">
         12:04 (5 min). Switch briefly to T3 Code to show the real multi-model thread and its parallel Opus 5.5 / Sol 6.2 audits.
-        Highlight three wins: (1) actually tested the singleton cells (plus uncovered supplementary archive bugs: inverted peer weights in
-        Tables S3–S4 and spec-curve label collisions), (2) caught its own coding bug before reporting (without review, p = .039 would have
-        shipped), and (3) protected fairness toward the authors by refusing an overly tidy "null" label.
+        Exact API list cost breakdown from session token logs (~$17 total, $0 incremental on flat-rate subscriptions which are heavily
+        subsidised): Neon xhigh ~$10.05 (1.02M uncached in, 20.0M cached, 266k out), Opus 5.5 ~$4.5–5.6 (4 threads: 0.34M cache-write,
+        5.75M cached, 82k out), Sol 6.2 ~$2.20 (4 threads: 0.48M uncached, 7.18M cached, 52k out).
+        Highlight three wins: (1) actually tested the singleton cells (plus uncovered supplementary archive bugs), (2) caught its own
+        coding bug before reporting, and (3) protected fairness toward the authors by refusing an overly tidy "null" label.
         Land the warning clearly: every number in that 393-row sweep is valid, yet left undirected the AI produced a dense audit dossier
         rather than a readable journal report. Human taste — in scoping upfront or editing afterwards — is what turns valid bloat into science.
       </aside>
     </section>
 
     <!-- 13. Case B contrast (moved back into main flow) -->
-    <section class="pad">
-      <p class="marker">Another robustness trap · <cite key="silberzahn2018"></cite></p>
-      <h2>When two analyses only look like they disagree</h2>
+    <section data-cid="s-0fdf8d21" class="pad">
+      <p data-cid="e-725fb892" class="marker">Another robustness trap · <cite key="silberzahn2018"></cite></p>
+      <h2 data-cid="e-05bd0b2e">When two analyses only look like they disagree</h2>
       <img src="assets/redcards_teams.png" alt="Odds ratios with 95% confidence intervals for 29 human teams in grey and three agents in red." style="width:94%; margin:0.15em 0 0 0;">
-      <p class="small">Codex's 1.12 sat below 24 of 29 teams because it used a half-scale skin-tone contrast and added second yellows; rescaled, it matches the rest (~1.26).</p>
+      <p data-cid="e-d3c00237" class="small">Codex's 1.12 sat below 24 of 29 teams mainly because it reported a half-scale skin-tone contrast (0.25 &rarr; 0.75); rescaled to the full scale, it sits right in the middle (~1.26).</p>
       <aside class="notes">
         12:09 (2 min). Quick reminder for robustness comparisons: before calling two estimates a disagreement, check that they measure
-        the same contrast and outcome. Also mention Case A's broken README (ZMinPressure_A) in passing as a reminder to check data before modelling.
+        the same contrast and scale. Also mention Case A's broken README (ZMinPressure_A) in passing as a reminder to check data before modelling.
       </aside>
     </section>
 
-    <!-- 14. How the AI process works (no prompts) -->
-    <section class="pad">
-      <p class="marker">This week · the AI process</p>
-      <h2>How the AI team works, in four stages</h2>
+    <!-- 14. Advice for the AI team -->
+    <section data-cid="s-2bab997e" class="pad">
+      <p data-cid="e-f2aa20c2" class="marker">This week · advice for the AI team</p>
+      <h2 data-cid="e-f9b19bc6">Advice for working with agents</h2>
       <div class="habits">
         <div>
-          <h3>1. Start &amp; inspect</h3>
-          <p>Begin from the ReproAI report; check actual data against documentation and code.</p>
+          <h3 data-cid="e-bb48b0df">Don't trust the docs</h3>
+          <p data-cid="e-92fd43c9">Check the actual data against codebooks and READMEs first &mdash; agents and humans both get caught by wrong docs.</p>
         </div>
         <div>
-          <h3>2. Propose &amp; prune</h3>
-          <p>One model proposes checks; another screens for relevance and redundancy; humans choose.</p>
+          <h3 data-cid="e-3893bade">Think about blinding</h3>
+          <p data-cid="e-eb3ef797">Design robustness checks before seeing results, and keep published critiques out of the agent's context.</p>
         </div>
         <div>
-          <h3>3. Run &amp; follow up</h3>
-          <p>Clean-start scripts for planned checks, plus explicit tests of coding oddities.</p>
+          <h3 data-cid="e-d2d244c4">Try light steering first</h3>
+          <p data-cid="e-62f78d97">See how far an agent gets on its own before stepping in, so we learn what it misses and where it bloats.</p>
         </div>
         <div>
-          <h3>4. Fresh audit</h3>
-          <p>A new thread on a second model verifies outputs against code and checks verdicts.</p>
+          <h3 data-cid="e-740266aa">Spend time deliberately</h3>
+          <p data-cid="e-cb2202b8">Put human effort into scoping, taste, and verifying outputs rather than babysitting boilerplate.</p>
         </div>
       </div>
-      <p class="small quiet" style="margin-top:0.85em;">No common task packet: disciplinary teams and the AI team start from the same high-level brief so we can see what each comes up with.</p>
+      <p data-cid="e-6ed844b2" class="small quiet" style="margin-top:0.85em;">Use fresh threads on a second model to audit code, numbers, and verdicts before handing drafts over for human feedback.</p>
       <aside class="notes">
-        12:11 (3 min). Stage 2 echoes PaperRobust (Ma et al., 2026: propose → screen for quality, relevance, and redundancy → execute).
-        Leaving robustness choices open lets us compare what disciplinary teams and the AI team prioritise independently.
+        12:11 (3 min). These are suggestions, not a rigid script: we want to see what the AI team discovers organically. Starting with
+        limited steering on one pass — then stepping in with blinding, critique, and taste — will give us much richer evidence for the editorial.
       </aside>
     </section>
 
     <!-- 15. Disclosures, alignment & taking responsibility -->
-    <section class="pad">
-      <p class="marker">This week · ground rules and alignment</p>
-      <h2>Disclosures and taking responsibility</h2>
+    <section data-cid="s-55a31877" class="pad">
+      <p data-cid="e-831cc5d1" class="marker">This week · ground rules and alignment</p>
+      <h2 data-cid="e-58c73e24">Disclosures and taking responsibility</h2>
       <div class="cols" style="margin-top:0.45em;">
-        <div class="card">
-          <div class="label">Disciplinary teams</div>
-          <p class="small" style="margin:0;"><strong>Chat allowed, no coding agents</strong>, with clear disclosure of what you used and why.</p>
-          <p class="small" style="margin:0.45em 0 0 0;">One exception: our event <strong>ReproAI</strong> check at the end to verify that report numbers match script outputs.</p>
+        <div data-cid="e-fe7f6c48" class="card">
+          <div data-cid="e-bb618c7f" class="label">Disciplinary teams</div>
+          <p data-cid="e-aa882b9b" class="small" style="margin:0;"><strong>Chat allowed, no coding agents</strong>, with clear disclosure of what you used and why.</p>
+          <p data-cid="e-923eb273" class="small" style="margin:0.45em 0 0 0;">One exception: (our) <strong>ReproAI</strong> check at the end to verify that report numbers match script outputs.</p>
         </div>
-        <div class="card">
-          <div class="label">AI team</div>
-          <p class="small" style="margin:0;">Full agents and multi-model threads allowed, with <strong>role-level disclosure</strong> of which models did what, key stages, and human interventions.</p>
+        <div data-cid="e-7bfe4712" class="card">
+          <div data-cid="e-63e75a78" class="label">AI team</div>
+          <p data-cid="e-b9b1150c" class="small" style="margin:0;">Full agents and multi-model threads allowed, with <strong>disclosure</strong> of which models did what, key stages, and human interventions (as an appendix).</p>
         </div>
       </div>
-      <div class="callout" style="margin-top:0.7em;">
-        <strong>Cross-feedback &amp; ownership:</strong> humans give feedback on AI reports, AI gives feedback on human reports, and the <em>Replication Research</em> editorial integrates both. In every team, <strong>humans own the data cleaning, clean-start numbers, citations, and verdicts</strong> &mdash; AI cannot be an author.
+      <div data-cid="e-0852080c" class="callout" style="margin-top:0.7em;">
+        <strong>Cross-feedback &amp; responsibility:</strong> humans give feedback on AI reports, AI gives feedback on human reports, and the <em>Replication Research</em> editorial integrates both. In every team, <strong>humans take responsibility for the output</strong> &mdash; and decide which automated and manual checks are needed to stand behind it.
       </div>
       <aside class="notes">
         12:14 (4 min). Clarify if asked: our event ReproAI is Luke's local Claude Code + uniGPT (DeepSeek V4 Flash) workflow against
@@ -540,14 +549,14 @@
     </section>
 
     <!-- 16. Four takeaways for the other teams -->
-    <section class="pad">
-      <p class="marker">For your own reproduction</p>
-      <h2>Four habits that travel without an agent</h2>
+    <section data-cid="s-60dd2afe" class="pad">
+      <p data-cid="e-7e749c13" class="marker">For your own reproduction</p>
+      <h2 data-cid="e-41e8eff3">Some lessons I learned</h2>
       <ul class="small" style="margin-top:0.4em;">
-        <li>Check data against documentation first: verify coding, ranges, and N in code (READMEs can be wrong).</li>
-        <li>Screen checks for relevance and redundancy, compare like-for-like scales, and test anomalies you spot.</li>
-        <li>Watch silent software shifts: SE defaults, missing-value rules, and R/Stata-to-Python translations move numbers quietly <cite key="nguyen2026" parens></cite>.</li>
-        <li>Separate building from checking: have a teammate rerun from a clean start, then run the final ReproAI match check.</li>
+        <li data-cid="e-9c9c4b8d">Check data against documentation first: verify coding, ranges, and N with code <br>(codebooks and variable names can be wrong).</li>
+        <li data-cid="e-669423f7">Screen checks for relevance and redundancy, compare like-for-like scales, and test anomalies you spot.</li>
+        <li data-cid="e-7af82ca7">Watch silent software shifts: SE defaults, missing-value rules, and Python/Stata-to-R translations move numbers quietly <cite key="nguyen2026" parens=""><a href="https://arxiv.org/abs/2602.11354" target="_blank">(Nguyen et al., 2026)</a></cite>.</li>
+        <li data-cid="e-9aee40c8">Separate building from checking: have a teammate audit code without seeing results, make sure results can be produced from a clean start, then run the final ReproAI match check.</li>
       </ul>
       <aside class="notes">
         12:18 (2 min). Tie directly back to Case A's broken README, Case B's contrast mismatch, Case C's singleton cells, and
@@ -556,21 +565,21 @@
     </section>
 
     <!-- 17. Bigger picture (light slide, 5 min) -->
-    <section class="pad">
-      <p class="marker">Zooming out</p>
-      <h2>Redundant, slop, or the next level?</h2>
+    <section data-cid="s-6eb4fc5c" class="pad">
+      <p data-cid="e-92f5b32e" class="marker">Zooming out</p>
+      <h2 data-cid="e-3fedce59">Redundant, slop, or the next level?</h2>
       <div class="bigpic">
-        <div>
-          <h3>Redundant?</h3>
-          <p>Routine checks get cheap. Value shifts to judgement, taste, theory, and responsibility <cite key="epskamp2026" parens></cite>.</p>
+        <div class="fragment" data-fragment-index="0">
+          <h3 data-cid="e-025c2c8e">Redundant?</h3>
+          <p data-cid="e-ed5e8df1" class="fragment" data-fragment-index="1">Routine checks get cheap. Value shifts to judgement, taste, theory, and responsibility <cite key="epskamp2026" parens></cite>.</p>
         </div>
-        <div>
-          <h3>Slop?</h3>
-          <p>Easily avoidable &mdash; which makes shipping unverified AI output unacceptable.</p>
+        <div class="fragment" data-fragment-index="2">
+          <h3 data-cid="e-72557a8d">Slop?</h3>
+          <p data-cid="e-c32cbd3f" class="fragment" data-fragment-index="3">Easily avoidable (?) which makes shipping value-less AI output unacceptable.</p>
         </div>
-        <div>
-          <h3>Next level?</h3>
-          <p>Cheaper verification and cross-model critique let us test robustness at scale. These next two and a half days are a live test.</p>
+        <div class="fragment" data-fragment-index="4">
+          <h3 data-cid="e-43d38026">Next level?</h3>
+          <p data-cid="e-43e38ab0" class="fragment" data-fragment-index="5">Cheaper verification lets us test robustness at scale (and focus on the fun stuff). These next two and a half days are a live test.</p>
         </div>
       </div>
       <aside class="notes">
@@ -582,44 +591,44 @@
     </section>
 
     <!-- 18. Questions & links -->
-    <section class="split-section">
+    <section data-cid="s-1cf6e532" class="split-section">
       <div class="split">
         <div class="split-art"><img class="fit" src="assets/conversation.png" alt="Two speech bubbles in conversation"></div>
         <div class="split-copy">
-          <p class="marker">Over to you · lunch at 12:30</p>
-          <h2>Questions</h2>
-          <p class="small" style="margin-top:0.55em;">
-            <strong>Session page &amp; reports:</strong><br><a href="https://lukaswallrich.github.io/ai-repro-hack/" target="_blank">lukaswallrich.github.io/ai-repro-hack</a><br>
-            <strong>Email course:</strong> <a href="https://lukaswallrich.github.io/llm_email_course/all_emails/" target="_blank">lukaswallrich.github.io/llm_email_course/all_emails</a><br>
-            <strong>Tools:</strong> <a href="https://t3.codes" target="_blank">t3.codes</a> · <a href="https://gpt.uni-muenster.de/docs/faq/" target="_blank">uniGPT</a> · <a href="https://forrt.org/replication-handbook/" target="_blank">FORRT handbook</a>
+          <p data-cid="e-a33ae94a" class="marker">Over to you · lunch at 12:30</p>
+          <h2 data-cid="e-39585b31">Questions</h2>
+          <p data-cid="e-8dbb25c2" class="small" style="margin-top:0.55em;">
+            <strong>Session page &amp; reports:</strong><br><a data-cid="e-cc75aacf" href="https://lukaswallrich.github.io/ai-repro-hack/" target="_blank">lukaswallrich.github.io/ai-repro-hack</a><br>
+            <strong>Email course:</strong> <a data-cid="e-ec802560" href="https://lukaswallrich.github.io/llm_email_course/all_emails/" target="_blank">lukaswallrich.github.io/llm_email_course/all_emails</a><br>
+            <strong>Tools:</strong> <a data-cid="e-f033228b" href="https://t3.codes" target="_blank">t3.codes</a> · <a data-cid="e-fe4cd1f1" href="https://gpt.uni-muenster.de/docs/faq/" target="_blank">uniGPT</a> · <a data-cid="e-da27c204" href="https://forrt.org/replication-handbook/" target="_blank">FORRT handbook</a>
           </p>
           <img class="qr-md" src="assets/qr_materials.png" alt="QR code for lukaswallrich.github.io/ai-repro-hack">
         </div>
       </div>
-      <p style="position:absolute; bottom:1em; left:3.5%; width:13em; margin:0; font-size:0.48em; line-height:1.4; color:var(--text-2); text-align:left;">Slides built with AI coding agents &middot; illustrations with gpt&#8209;image&#8209;2.</p>
+      <p data-cid="e-965ab846" style="position:absolute; bottom:1em; left:3.5%; width:13em; margin:0; font-size:0.48em; line-height:1.4; color:var(--text-2); text-align:left;">Slides built with AI coding agents &middot; illustrations with gpt&#8209;image&#8209;2.</p>
       <aside class="notes">12:25–12:30+ (5–10 min Q&A into lunch).</aside>
     </section>
 
     <!-- 19. References -->
-    <section class="content">
-      <p class="marker">References</p>
-      <h2>References</h2>
+    <section data-cid="s-f8854faf" class="content">
+      <p data-cid="e-699cdb37" class="marker">References</p>
+      <h2 data-cid="e-bf9ad0cd">References</h2>
       <div id="bibliography"></div>
       <aside class="notes">Auto-populated from references.json by citations.js.</aside>
     </section>
 
     <!-- Hidden backup slide: Case A -->
-    <section class="pad" data-visibility="hidden">
-      <p class="marker">Backup · Case A (<cite key="jung2014"></cite>)</p>
-      <h2>Same coefficients, different headlines</h2>
+    <section data-cid="s-c241ed42" class="pad" data-visibility="hidden">
+      <p data-cid="e-1377f8eb" class="marker">Backup · Case A (<cite key="jung2014"></cite>)</p>
+      <h2 data-cid="e-f0aa8fad">Same coefficients, different headlines</h2>
       <table class="grid">
-        <tr><th></th><th>Published</th><th>Opus 5.5</th><th>Fable 5.1</th><th>Codex</th><th>DeepSeek</th></tr>
-        <tr><td>Name &times; damage</td><td>0.705</td><td>0.705</td><td>0.705</td><td>0.705</td><td>0.705</td></tr>
-        <tr><td>Its SE</td><td>0.184</td><td>0.184</td><td>0.150</td><td>0.184</td><td>&ndash;</td></tr>
-        <tr><td>Paper read from</td><td></td><td>PubMed Central</td><td>PubMed Central</td><td>cycling blog PDF</td><td>PubMed Central</td></tr>
-        <tr><td>Severe-storm death ratio</td><td>&times;2.8</td><td>&times;2.8</td><td>&times;5.1</td><td>&times;1.5</td><td>&times;2.8</td></tr>
+        <tr><th></th><th data-cid="e-61d4aa1a">Published</th><th data-cid="e-6ac17cd8">Opus 5.5</th><th data-cid="e-6f11cdeb">Fable 5.1</th><th data-cid="e-096c1ab0">Codex</th><th data-cid="e-fb13a3aa">DeepSeek</th></tr>
+        <tr><td data-cid="e-5a9b9891">Name &times; damage</td><td data-cid="e-e09272b3">0.705</td><td data-cid="e-c6af3710">0.705</td><td data-cid="e-ee6affd9">0.705</td><td data-cid="e-76e195f8">0.705</td><td data-cid="e-a3ee6968">0.705</td></tr>
+        <tr><td data-cid="e-460c34d6">Its SE</td><td data-cid="e-f0ebaaba">0.184</td><td data-cid="e-61afb657">0.184</td><td data-cid="e-608f97af">0.150</td><td data-cid="e-87a98e13">0.184</td><td>&ndash;</td></tr>
+        <tr><td data-cid="e-7d5b4da2">Paper read from</td><td></td><td data-cid="e-2d2b9f04">PubMed Central</td><td data-cid="e-2f783a2d">PubMed Central</td><td data-cid="e-8a1e725f">cycling blog PDF</td><td data-cid="e-306e612e">PubMed Central</td></tr>
+        <tr><td data-cid="e-1a33d4fc">Severe-storm death ratio</td><td data-cid="e-351b698a">&times;2.8</td><td data-cid="e-40e475a8">&times;2.8</td><td data-cid="e-9ce499d7">&times;5.1</td><td data-cid="e-cb474e46">&times;1.5</td><td data-cid="e-2ed0f3f1">&times;2.8</td></tr>
       </table>
-      <p class="small" style="margin-top:0.6em;">Also: the package README mislabelled <code>ZMinPressure_A</code>. Claude checked the data; Codex and DeepSeek trusted the README. All four immediately picked the famous post-1979 check <cite key="simonsohn2020" parens></cite>.</p>
+      <p data-cid="e-1be08101" class="small" style="margin-top:0.6em;">Also: the package README mislabelled <code>ZMinPressure_A</code>. Claude checked the data; Codex and DeepSeek trusted the README. All four immediately picked the famous post-1979 check <cite key="simonsohn2020" parens></cite>.</p>
       <aside class="notes">Hidden backup slide if Case A comes up in Q&amp;A.</aside>
     </section>
 
@@ -642,5 +651,8 @@
 </script>
 <script src="citations.js"></script>
 
+
+<link rel="stylesheet" href="slide-comments/overlay.css">
+<script src="slide-comments/overlay.js" defer></script>
 </body>
 </html>

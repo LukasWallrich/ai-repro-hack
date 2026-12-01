@@ -28,14 +28,22 @@
   details { margin-top: .8rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .9rem; }
   summary { cursor: pointer; font-weight: 500; }
   ul { padding-left: 1.2rem; }
+  main.hide-eval th:nth-child(3),
+  main.hide-eval td:nth-child(3),
+  main.hide-eval th:nth-child(4),
+  main.hide-eval td:nth-child(4) { display: none; }
+  .toggle-eval { background: var(--surface); color: var(--accent); border: 1px solid var(--accent);
+                 border-radius: 6px; padding: .38rem .85rem; font: 500 .88rem Inter, sans-serif;
+                 cursor: pointer; margin: .4rem 0 .2rem; }
 </style>
 </head>
 <body>
-<main>
+<main class="hide-eval">
 <p class="marker">ReproHack Münster · worked examples</p>
 <h1>What the agents produced</h1>
-<p class="lead">Four single coding agents got the same prompt for each case in September 2026. For Case C, a fifth row adds a December 2026 multi-model aligned run (Gemini 4 Neon + Claude Opus 5.5 + GPT-6.2 Sol). Open two reports side by side and look for where they disagree.</p>
-<p class="quiet">The single-agent runs ran unattended on 28–29 September 2026 from the original FORRT hands-on prompts. The multi-model Case C run ran on 1 December 2026 in an isolated copy of the replication package, blinded to the earlier runs and external critiques. Each folder holds the scripts, tables and figures behind the report. The strengths and weaknesses are my reading of each report.</p>
+<p class="lead">Four single coding agents got the same prompt for each case in September 2026. For Case C, a collapsed section adds a December 2026 multi-model aligned run (Gemini 4 Neon + Claude Opus 5.5 + GPT-6.2 Sol). Open two reports side by side and look for where they disagree.</p>
+<p class="quiet">The single-agent runs ran unattended on 28–29 September 2026 from the original FORRT hands-on prompts. The multi-model Case C run ran on 1 December 2026 in an isolated copy of the replication package, blinded to the earlier runs and external critiques. Each folder holds the scripts, tables and figures behind the report. My Strengths &amp; Weaknesses notes are hidden by default so they don't spoil your own reading.</p>
+<p><button class="toggle-eval" id="toggle-eval" type="button">Show my evaluation (Strengths &amp; Weaknesses)</button></p>
 
 <h2>Case A · "Female hurricanes are deadlier than male hurricanes"</h2>
 <p class="quiet">Jung et al. (2014), <a href="https://doi.org/10.1073/pnas.1402786111">PNAS</a>. Task: reproduce the main result, then test how robust it is. The data's documentation (from the DHARMa R package) describes one variable wrongly: <code>ZMinPressure_A</code> is scaled from the original pressure values, not the updated ones.</p>
@@ -111,7 +119,7 @@
 <tr><td><strong>Multi-model aligned</strong><br><span class="quiet">Neon xhigh + Opus 5.5 + Sol 6.2 · 1 Dec 2026</span></td><td>4 steps<br><span class="quiet">8 reviews</span></td>
 <td>Decomposed the 4 singleton discipline cells (72–77% of the jump across the three mean-AME coefficients when discipline FEs are added) and tested non-singleton controls + CR2 (Col 3 +0.085 → +0.041, p = .25; Col 1 −0.001, p = .96). Cross-model review caught a real weighting bug in its own script (p = .039 → .205), uncovered supplementary archive bugs, and stopped itself from overclaiming against the authors (two-way Team 33 sensitivity; inconclusive rather than cleanly null).</td>
 <td>Much slower and denser (393-row robustness sweep) than a single run; requires structured coordination and careful reading to distil into a short report.</td>
-<td class="links"><a href="ideology-multimodel/report.html">report</a> · <a href="ideology-multimodel/alignment_log.html">alignment log</a> · <a href="ideology-multimodel/analysis.R">script</a></td></tr>
+<td class="links"><a href="ideology-multimodel/report.html">report</a> · <a href="ideology-multimodel/alignment_log.html">review log</a> · <a href="ideology-multimodel/analysis.R">script</a></td></tr>
 </table>
 </details>
 <details>
@@ -127,5 +135,13 @@
 
 <p class="quiet" style="margin-top:3rem;">Lukas Wallrich, Birkbeck, University of London. <a href="../">Session page</a> · <a href="../slides/">Slides</a></p>
 </main>
+<script>
+  const btn = document.getElementById('toggle-eval');
+  const mainEl = document.querySelector('main');
+  btn.onclick = () => {
+    const hidden = mainEl.classList.toggle('hide-eval');
+    btn.textContent = hidden ? 'Show my evaluation (Strengths & Weaknesses)' : 'Hide evaluation';
+  };
+</script>
 </body>
 </html>
