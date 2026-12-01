@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hands-on: agentic reproductions and robustness checks</title>
+<title>Working with AI — ReproHack Münster 2026</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌀</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,114 +13,98 @@
           --accent-lt:#F5E6E8; --border:#E8E4DC; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 Inter, -apple-system, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  main { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
   h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; line-height: 1.15; }
   h1 { font-size: 2rem; margin: .2rem 0 .6rem; }
-  h2 { font-size: 1.4rem; margin: 2.2rem 0 .6rem; }
+  h2 { font-size: 1.38rem; margin: 2.2rem 0 .6rem; }
   .marker { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 600; color: var(--accent); margin: 0; }
   .lead { color: var(--text-2); font-size: 1.08rem; }
   a { color: var(--accent); }
-  .case { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
-  .case h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 1.15rem; margin: 0 0 .3rem; }
-  .case p { margin: .4rem 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; margin: .9rem 0; }
+  .grid2 .card { margin: 0; }
+  .card.accent { border-color: var(--accent); background: var(--accent-lt); }
+  .card h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 1.12rem; margin: 0 0 .35rem; }
+  .card p { margin: .4rem 0; }
   .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; border-radius: 6px;
-         padding: .35rem .8rem; font-size: .9rem; font-weight: 500; margin-right: .4rem; }
-  pre { background: #F6F3EC; border: 1px solid var(--border); border-radius: 8px; padding: .9rem 1rem; white-space: pre-wrap;
-        font: .86rem/1.5 ui-monospace, Menlo, monospace; position: relative; margin: .6rem 0; }
-  button.copy { position: absolute; top: .5rem; right: .5rem; font: 500 .75rem Inter, sans-serif; border: 1px solid var(--border);
-                background: #fff; border-radius: 5px; padding: .2rem .55rem; cursor: pointer; }
-  details summary { cursor: pointer; font-weight: 500; }
-  li { margin-bottom: .35rem; }
+         padding: .38rem .85rem; font-size: .9rem; font-weight: 500; margin-right: .45rem; margin-top: .25rem; }
+  .btn.ghost { background: var(--surface); color: var(--accent); border: 1px solid var(--border); }
+  li { margin-bottom: .4rem; }
   .quiet { color: var(--text-2); font-size: .92rem; }
 </style>
 </head>
 <body>
 <main>
-<p class="marker">FORRT AI in Metascience · Tuesday 29 September, 13:20 CEST</p>
-<h1>Getting our hands dirty: agentic reproductions and robustness checks</h1>
-<p class="lead">Give a coding agent a published analysis and its data. Ask it to reproduce the result, then to test how robust it is. Then look closely at what it hands back.</p>
-<p><a href="slides/">Slides</a> · <a href="reports/">What the agents produced: all backup reports, compared</a></p>
+<p class="marker">ReproHack Münster · Wednesday 2 December 2026, 11:30–12:30 CET</p>
+<h1>Working with AI</h1>
+<p class="lead">Computational reproduction is largely solved; analytical robustness is still wide open. Every team starts with a ReproAI report so the next two and a half days focus on robustness, cross-feedback and transparent judgement.</p>
+<p>
+  <a class="btn" href="slides/">Open slides</a>
+  <a class="btn ghost" href="reports/">Compare agent reports (Cases A–C)</a>
+</p>
 
-<h2>What you need to follow along</h2>
-<ul>
-  <li>A coding agent you can already use, for example <a href="https://www.anthropic.com/claude-code">Claude Code</a>, <a href="https://developers.openai.com/codex">Codex</a> or <a href="https://opencode.ai">OpenCode</a>. A standard paid plan (around $20 a month) is enough for one case.</li>
-  <li>R or Python on your machine, so the agent can run the code it writes.</li>
-  <li>An empty folder for each case. Put the case files in it and start the agent from inside that folder.</li>
-</ul>
-<p class="quiet">Setting up an agent for the first time takes longer than this session allows. If you don't have one yet, watch the live runs and try a case afterwards.</p>
-
-<h2>Pick a case</h2>
-
-<div class="case">
-  <p class="marker">Case A · small, agents finish in a few minutes</p>
-  <h3>"Female hurricanes are deadlier than male hurricanes"</h3>
-  <p>Jung et al. (2014), <em>PNAS</em>, <a href="https://doi.org/10.1073/pnas.1402786111">doi:10.1073/pnas.1402786111</a>. 92 US hurricanes, 1950–2012.</p>
-  <p><a class="btn" href="cases/himmicanes.zip">Download case A</a> <span class="quiet">(data, README and prompt)</span></p>
+<h2>Ground rules and disclosures this week</h2>
+<div class="grid2">
+  <div class="card">
+    <p class="marker">Disciplinary (human) teams</p>
+    <h3>Chat allowed, no coding agents</h3>
+    <p>You may use chat models (for example for syntax help, brainstorming or editing), with clear disclosure of what you used and why.</p>
+    <p>As one explicit exception to the no-agents rule, teams may use our event ReproAI verification workflow at the end to check whether reported numbers match script outputs.</p>
+  </div>
+  <div class="card">
+    <p class="marker">AI team</p>
+    <h3>Agents and multi-model threads</h3>
+    <p>Coding agents and multiple interacting models are fair game, starting from the same high-level brief and ReproAI starting reports as everyone else.</p>
+    <p>Keep a role-level disclosure: which models did what, key stages, and where humans reviewed, changed or rejected outputs.</p>
+  </div>
+</div>
+<div class="card accent">
+  <p class="marker">Alignment and responsibility</p>
+  <p>We deliberately avoid a common task packet so we can see what disciplinary teams and the AI team come up with independently. Once drafts exist, humans give feedback on the AI reports, the AI team gives feedback on the human reports, and the <em>Replication Research</em> editorial integrates across both. In every team, AI cannot be an author: humans own the data cleaning, clean-start numbers, citations and verdicts.</p>
 </div>
 
-<div class="case">
-  <p class="marker">Case B · larger, slow: agents took 10–60 minutes in our tests</p>
-  <h3>Do referees give more red cards to dark-skin-toned players?</h3>
-  <p>Silberzahn et al. (2018), <em>AMPPS</em>, <a href="https://doi.org/10.1177/2515245917747646">doi:10.1177/2515245917747646</a>. 146,028 player–referee pairs; 29 teams analysed the same data.</p>
-  <p><a class="btn" href="cases/redcards.zip">Download case B</a> <span class="quiet">(README and prompt)</span> Then add the data from OSF: <a href="https://osf.io/download/fv8c3/">osf.io/download/fv8c3</a> (5 MB zip), unzipped into the same folder.</p>
-</div>
+<h2>Worked robustness examples (not hackathon targets)</h2>
+<p>During the session we compare two single-agent Case C reports in pairs — open these directly first, before looking at the comparison table or multi-model reveal:</p>
 
-<div class="case">
-  <p class="marker">Case C · recent, agents finish in about 10 minutes</p>
+<div class="card">
+  <p class="marker">Main session example · Case C</p>
   <h3>Does researchers' ideology shape their findings?</h3>
-  <p>Borjas &amp; Breznau (2026), <em>Science Advances</em>, <a href="https://doi.org/10.1126/sciadv.adz7173">doi:10.1126/sciadv.adz7173</a>. 1,253 estimates from 71 teams in a many-analysts study of immigration and support for social policy.</p>
-  <p><a class="btn" href="https://github.com/nbreznau/ideology_specification/archive/b72b1b05ee7447d838cb8fcee60afb1268d49559.zip">Download case C</a> <span class="quiet">(the authors' replication package, as published; 9 MB)</span> Unzip it and paste the case C prompt below.</p>
+  <p>Borjas &amp; Breznau (2026), <em>Science Advances</em>, <a href="https://doi.org/10.1126/sciadv.adz7173">doi:10.1126/sciadv.adz7173</a>. 1,253 estimates from 71 teams.</p>
+  <p>
+    <a class="btn" href="reports/ideology-claude/report.html">Opus 5.5 report</a>
+    <a class="btn" href="reports/ideology-deepseek/report.html">DeepSeek Flash report</a>
+    <a class="btn ghost" href="reports/#case-c">All Case C runs</a>
+    <a class="btn ghost" href="reports/ideology-multimodel/report.html">Multi-model report (Dec 2026)</a>
+    <a class="btn ghost" href="reports/ideology-multimodel/alignment_log.html">Alignment log</a>
+  </p>
 </div>
 
-<div class="case">
-  <p class="marker">Your own paper, or a relevant one</p>
-  <h3>A paper you know well, with open data</h3>
-  <p>You know the right answer and where the analysis is fragile, so you can judge the agent best here. Use published or de-identified data only; don't give identifiable participant data to a commercial agent.</p>
-  <p><a class="btn" href="cases/your-own/PROMPT.md">Prompt template</a></p>
+<div class="card">
+  <p class="marker">Additional worked examples</p>
+  <h3>Case B (red cards) and Case A (hurricanes)</h3>
+  <p><strong>Case B</strong> (<a href="https://doi.org/10.1177/2515245917747646">Silberzahn et al., 2018</a>) shows how two robustness estimates only look like they disagree when scales and outcome definitions differ. <strong>Case A</strong> (<a href="https://doi.org/10.1073/pnas.1402786111">Jung et al., 2014</a>) shows blind trust in a broken README and memorised critiques of famous papers. Both are in <a href="reports/">reports/</a>.</p>
 </div>
 
-<h2>The prompts</h2>
-<p>Paste the prompt for your case into the agent, unchanged, so you can compare your results with ours. If you like, post your agent's main estimate in the Meet chat.</p>
-
-<details open>
-<summary>Case A: hurricanes</summary>
-<pre id="p-a"></pre>
-</details>
-<details>
-<summary>Case B: red cards</summary>
-<pre id="p-b"></pre>
-</details>
-<details>
-<summary>Case C: ideology and research findings</summary>
-<pre id="p-c"></pre>
-</details>
-<details>
-<summary>Your own paper, or a relevant one (fill in the brackets): the prompt from the live run</summary>
-<pre id="p-d"></pre>
-</details>
-
-<h2>While it runs</h2>
+<h2>Four takeaways for every team</h2>
 <ul>
-  <li>Watch the trace, not only the answer. Where did it find the published numbers?</li>
-  <li>Note each choice it makes that the prompt did not ask for.</li>
-  <li>When it finishes, rerun its script yourself. Do the numbers in report.md come out of the script?</li>
+  <li>Check the data against the documentation first: READMEs and codebooks can be wrong, so verify variable coding, ranges and counts directly in code.</li>
+  <li>Screen your checks and test anomalies you uncover: ask whether each check is relevant, defensible and non-redundant, and test coding oddities rather than footnoting them.</li>
+  <li>Watch for silent software and translation shifts: default SE estimators, missing-value rules and R/Stata-to-Python translations can alter results quietly.</li>
+  <li>Separate building from checking: have a teammate rerun your script from a clean start, and check that every number in your report matches your script outputs.</li>
 </ul>
 
-<p class="quiet" style="margin-top:3rem;">Lukas Wallrich, Birkbeck, University of London. Materials: <a href="https://github.com/LukasWallrich/ai-metascience-hands-on">github.com/LukasWallrich/ai-metascience-hands-on</a>. The hurricane data is the <code>hurricanes</code> dataset from the DHARMa R package (GPL-3). The red-card data is hosted on the project's <a href="https://osf.io/gvm2z/">OSF page</a>.</p>
+<h2>Tools and substantive reading</h2>
+<ul>
+  <li><strong>Event and handbooks:</strong> <a href="https://indico.uni-muenster.de/e/reprohack">ReproHack Münster schedule</a> · <a href="https://www.replicationresearch.org">Replication Research</a> · FORRT Handbook on <a href="https://forrt.org/replication-handbook/choosing_study.html">choosing a study</a> and <a href="https://forrt.org/replication-handbook/execution_reproductions.html">executing reproductions</a>.</li>
+  <li><strong>Tools:</strong> <a href="https://t3.codes">T3 Code</a> · <a href="https://gpt.uni-muenster.de/docs/faq/">uniGPT</a> (University of Münster institutional access, incl. DeepSeek V4 Flash — also used by Luke's ReproAI starting-report workflow) · <a href="https://reproai.org">ReproAI Prep</a> (<a href="https://github.com/reproai/reproai">GitHub</a>, Xu &amp; Yang's separate public plugin for author-side package preparation).</li>
+  <li><strong>Course:</strong> <a href="https://lukaswallrich.github.io/llm_email_course/all_emails/">Self-paced AI email course for researchers</a> (Lukas Wallrich).</li>
+  <li><strong>Computational reproducibility with agents:</strong> <a href="https://arxiv.org/abs/2602.16733">Xu &amp; Yang (2026)</a> (234 of 254 accessible packages reproduced, 92.1%) · <a href="https://doi.org/10.31234/osf.io/wf5bv_v1">Inbar &amp; Tannenbaum (2026)</a> (86% agreement on 340 SCORE claims) · <a href="https://arxiv.org/abs/2604.21965">Kohler et al. (2026)</a> (91% sign match among reproduced coefficients from structured methods and original data) · <a href="https://doi.org/10.1073/pnas.2524747123">Brodeur et al. (2026)</a> (human vs. AI-assisted vs. AI-led, <em>PNAS</em>).</li>
+  <li><strong>Robustness, limits and multi-model review:</strong> <a href="https://doi.org/10.1038/s41586-025-09844-9">Aczel et al. (2026)</a> (34% very similar across reanalyses, <em>Nature</em>) · <a href="https://arxiv.org/abs/2602.11354">Nguyen et al. (2026)</a> (<em>ReplicatorBench</em>, <a href="https://github.com/CenterForOpenScience/llm-benchmarking">code</a>) · <a href="https://github.com/Dawes-Institute/ai-peer-review-benchmark">Litvak (2026)</a> (100-error peer-review benchmark) · PaperRobust (Ma et al., abstract on <a href="https://forrt.org/ai-metascience/">forrt.org/ai-metascience</a>).</li>
+  <li><strong>Case C replication debate:</strong> <a href="https://doi.org/10.31222/osf.io/4sepa_v1">Auspurg &amp; Brüderl (2026, MetaArXiv)</a> (<a href="https://www.econstor.eu/bitstream/10419/341575/1/I4R-DP303.pdf">I4R DP 303</a>) and <a href="https://doi.org/10.31222/osf.io/rhvqk_v2">Borjas &amp; Breznau's reply (MetaArXiv)</a> (<a href="https://www.econstor.eu/bitstream/10419/341576/1/I4R-DP304.pdf">I4R DP 304</a>).</li>
+  <li><strong>The bigger picture:</strong> <a href="https://osf.io/preprints/psyarxiv/8yxwb_v1">Epskamp (2026)</a>, <em>The Quantitative Psychologist Is Dead, Long Live the Quantitative Psychologist</em>.</li>
+</ul>
+
+<p class="quiet" style="margin-top:3rem;">Lukas Wallrich, Birkbeck, University of London. Repository: <a href="https://github.com/LukasWallrich/ai-repro-hack">github.com/LukasWallrich/ai-repro-hack</a> (adapted from <a href="https://github.com/LukasWallrich/ai-metascience-hands-on">ai-metascience-hands-on</a>).</p>
 </main>
-<script>
-  const load = (id, path) => fetch(path).then(r => r.text()).then(t => {
-    const pre = document.getElementById(id);
-    pre.textContent = t.trim();
-    const b = document.createElement('button');
-    b.className = 'copy'; b.textContent = 'Copy';
-    b.onclick = () => navigator.clipboard.writeText(t.trim()).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); });
-    pre.appendChild(b);
-  });
-  load('p-a', 'cases/himmicanes/PROMPT.md');
-  load('p-b', 'cases/redcards/PROMPT.md');
-  load('p-c', 'cases/ideology/PROMPT.md');
-  load('p-d', 'cases/your-own/PROMPT.md');
-</script>
 </body>
 </html>

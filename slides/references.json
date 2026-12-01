@@ -1,33 +1,20 @@
 {
-  "jung2014": {
-    "authors": "Jung, K., Shavitt, S., Viswanathan, M., & Hilbe, J. M.",
-    "year": 2014,
-    "title": "Female hurricanes are deadlier than male hurricanes",
-    "journal": "Proceedings of the National Academy of Sciences",
-    "volume": "111",
-    "issue": "24",
-    "pages": "8782-8787",
-    "doi": "10.1073/pnas.1402786111"
+  "aczel2026": {
+    "authors": "Aczel, B., Szaszi, B., Clelland, H. T., ... Nosek, B. A.",
+    "year": 2026,
+    "title": "Investigating the analytical robustness of the social and behavioural sciences",
+    "journal": "Nature",
+    "volume": "652",
+    "issue": "8108",
+    "pages": "135–142",
+    "doi": "10.1038/s41586-025-09844-9"
   },
-  "silberzahn2018": {
-    "authors": "Silberzahn, R., Uhlmann, E. L., Martin, D. P., ... Nosek, B. A.",
-    "year": 2018,
-    "title": "Many analysts, one data set: Making transparent how variations in analytic choices affect results",
-    "journal": "Advances in Methods and Practices in Psychological Science",
-    "volume": "1",
-    "issue": "3",
-    "pages": "337-356",
-    "doi": "10.1177/2515245917747646"
-  },
-  "simonsohn2020": {
-    "authors": "Simonsohn, U., Simmons, J. P., & Nelson, L. D.",
-    "year": 2020,
-    "title": "Specification curve analysis",
-    "journal": "Nature Human Behaviour",
-    "volume": "4",
-    "issue": "11",
-    "pages": "1208-1214",
-    "doi": "10.1038/s41562-020-0912-z"
+  "auspurg2026": {
+    "authors": "Auspurg, K., & Brüderl, J.",
+    "year": 2026,
+    "title": "Fragile evidence for an ideological bias in the production of research findings: Comment on Borjas and Breznau",
+    "publisher": "I4R Discussion Paper No. 303 / MetaArXiv",
+    "doi": "10.31222/osf.io/4sepa_v1"
   },
   "borjas2026": {
     "authors": "Borjas, G. J., & Breznau, N.",
@@ -39,6 +26,13 @@
     "pages": "eadz7173",
     "doi": "10.1126/sciadv.adz7173"
   },
+  "borjas2026reply": {
+    "authors": "Borjas, G. J., & Breznau, N.",
+    "year": 2026,
+    "title": "A lack of robustness in robustness checking from Auspurg and Brüderl",
+    "publisher": "I4R Discussion Paper No. 304 / MetaArXiv",
+    "doi": "10.31222/osf.io/rhvqk_v2"
+  },
   "breznau2022": {
     "authors": "Breznau, N., Rinke, E. M., Wuttke, A., ... Żółtak, T.",
     "year": 2022,
@@ -49,18 +43,86 @@
     "pages": "e2203150119",
     "doi": "10.1073/pnas.2203150119"
   },
-  "auspurg2026": {
-    "authors": "Auspurg, K., & Brüderl, J.",
+  "brodeur2026": {
+    "authors": "Brodeur, A., Valenta, D., Marcoci, A., ... Zozoungbo, C.",
     "year": 2026,
-    "title": "Fragile evidence for an ideological bias in the production of research findings: Comment on Borjas and Breznau",
-    "publisher": "I4R Discussion Paper No. 303, Institute for Replication",
-    "url": "https://www.econstor.eu/bitstream/10419/341575/1/I4R-DP303.pdf"
+    "title": "AI-assisted teams outperform AI-led teams but not human-only teams in assessing research reproducibility in quantitative social science",
+    "journal": "Proceedings of the National Academy of Sciences",
+    "volume": "123",
+    "issue": "22",
+    "pages": "e2524747123",
+    "doi": "10.1073/pnas.2524747123"
   },
-  "borjas2026reply": {
-    "authors": "Borjas, G. J., & Breznau, N.",
+  "epskamp2026": {
+    "authors": "Epskamp, S.",
     "year": 2026,
-    "title": "A lack of robustness in robustness checking from Auspurg and Brüderl",
-    "publisher": "I4R Discussion Paper No. 304, Institute for Replication",
-    "url": "https://www.econstor.eu/bitstream/10419/341576/1/I4R-DP304.pdf"
+    "title": "The Quantitative Psychologist Is Dead, Long Live the Quantitative Psychologist",
+    "publisher": "PsyArXiv",
+    "url": "https://osf.io/preprints/psyarxiv/8yxwb_v1"
+  },
+  "inbar2026": {
+    "authors": "Inbar, Y., & Tannenbaum, D.",
+    "year": 2026,
+    "title": "Automating Reproducibility Checks Using Large Language Models",
+    "publisher": "PsyArXiv",
+    "doi": "10.31234/osf.io/wf5bv_v1"
+  },
+  "jung2014": {
+    "authors": "Jung, K., Shavitt, S., Viswanathan, M., & Hilbe, J. M.",
+    "year": 2014,
+    "title": "Female hurricanes are deadlier than male hurricanes",
+    "journal": "Proceedings of the National Academy of Sciences",
+    "volume": "111",
+    "issue": "24",
+    "pages": "8782–8787",
+    "doi": "10.1073/pnas.1402786111"
+  },
+  "kohler2026": {
+    "authors": "Kohler, B., Zollikofer, D., Einsiedler, J., Hoyle, A., & Ash, E.",
+    "year": 2026,
+    "title": "Read the Paper, Write the Code: Agentic Reproduction of Social-Science Results",
+    "publisher": "arXiv:2604.21965",
+    "url": "https://arxiv.org/abs/2604.21965"
+  },
+  "litvak2026": {
+    "authors": "Litvak, P.",
+    "year": 2026,
+    "title": "AI Peer Review Benchmark",
+    "publisher": "Robyn Dawes Institute",
+    "url": "https://github.com/Dawes-Institute/ai-peer-review-benchmark"
+  },
+  "nguyen2026": {
+    "authors": "Nguyen, B., Soós, D., Ma, Q., ... Jiang, M.",
+    "year": 2026,
+    "title": "ReplicatorBench: Benchmarking LLM Agents for Replicability in Social and Behavioral Sciences",
+    "publisher": "arXiv:2602.11354",
+    "url": "https://arxiv.org/abs/2602.11354"
+  },
+  "silberzahn2018": {
+    "authors": "Silberzahn, R., Uhlmann, E. L., Martin, D. P., ... Nosek, B. A.",
+    "year": 2018,
+    "title": "Many analysts, one data set: Making transparent how variations in analytic choices affect results",
+    "journal": "Advances in Methods and Practices in Psychological Science",
+    "volume": "1",
+    "issue": "3",
+    "pages": "337–356",
+    "doi": "10.1177/2515245917747646"
+  },
+  "simonsohn2020": {
+    "authors": "Simonsohn, U., Simmons, J. P., & Nelson, L. D.",
+    "year": 2020,
+    "title": "Specification curve analysis",
+    "journal": "Nature Human Behaviour",
+    "volume": "4",
+    "issue": "11",
+    "pages": "1208–1214",
+    "doi": "10.1038/s41562-020-0912-z"
+  },
+  "xu2026": {
+    "authors": "Xu, Y., & Yang, L. Y.",
+    "year": 2026,
+    "title": "Scaling Reproducibility: An AI-Assisted Workflow for Large-Scale Replication and Reanalysis",
+    "publisher": "arXiv:2602.16733",
+    "url": "https://arxiv.org/abs/2602.16733"
   }
 }

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Model Alignment Log — Case C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#FDFBF7; --surface:#fff; --text:#2D2A24; --text-2:#5C574D; --accent:#8B2635; --border:#E8E4DC; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 Inter,-apple-system,sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+  h1,h2 { font-family:Fraunces,Georgia,serif; font-weight:500; line-height:1.18; }
+  h1 { font-size:1.9rem; margin:.2rem 0 .8rem; }
+  h2 { font-size:1.3rem; margin:2rem 0 .5rem; }
+  a { color:var(--accent); }
+  code { font-family:'JetBrains Mono',Menlo,monospace; font-size:.86em; background:#F3EFE7; padding:.08em .3em; border-radius:4px; }
+  hr { border:none; border-top:1px solid var(--border); margin:1.6rem 0; }
+  li { margin-bottom:.45rem; }
+  .nav { font-size:.9rem; color:var(--text-2); margin-bottom:1.2rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="nav"><a href="report.html">&larr; Full multi-model report</a> &middot; <a href="../">All agent reports</a> &middot; <a href="../../slides/">Slides</a></p>
+<h1>Multi-Model Alignment Log</h1>
+<p><strong>Models participating:</strong></p>
+<ul>
+<li><strong>Neon:</strong> Gemini 4 Neon (<code>xhigh</code>, coordinator &amp; lead implementer)</li>
+<li><strong>Opus 5.5:</strong> Claude Opus 5.5 (<code>effort = high</code>, independent statistical, methodology &amp; fairness reviewer)</li>
+<li><strong>Sol 6.2:</strong> GPT-6.2 Sol (<code>reasoningEffort = high</code>, independent code, numeric &amp; verification auditor)</li>
+</ul>
+<p>All three models operated under identical workspace isolation (<code>scratch_ideology_multimodel/</code> only) and zero external critique searching.</p>
+<hr>
+<h2>Step 1 — Baseline Reproduction &amp; Deep Data/Code Audit</h2>
+<ul>
+<li><strong>Agreements:</strong> All three models independently reproduced all nine Table 1 columns to 7 decimal places (<code>N = 1,253, G = 71, df = 70</code>), confirmed the 4 leverage-1 <code>i.mdegree</code> singleton teams (Teams 33, 46, 47, 59), confirmed the missing-<code>z</code> bug (<code>t75m14</code>), confirmed the Tables S3–S4 inverted peer-weight bug (<code>iw = 1/(pscore_1*nmodel)</code> dropping 75 models across 5 teams: 4 completely—Teams 22, 47, 82, 101—plus 1 of 16 rows from Team 64), and confirmed single-team cell overfitting in Table 2 (<code>24/58</code> cells).</li>
+<li><strong>Unique catches &amp; corrections:</strong></li>
+<li><strong>Opus 5.5 &amp; Sol 6.2 (both independently):</strong> Discovered BRW&#x27;s common-scale variable <code>ame_z</code> already present in <code>data/cri.csv</code> and <code>data/df.dta</code> (unused by the authors); discovered the <code>03_Robustness.do</code> + <code>06_Spec_Curve.Rmd:53</code> label-collision bug (152 reused <code>g1g3_*</code> labels merged across 3 distinct regression families with 30 star disagreements); discovered Table S9&#x27;s <code>oldimm &gt;= 5</code> missingness bug (<code>Team 27</code> coded <code>oldpro = 1</code>) and mean imputation in <code>sem_p.csv</code>; corrected Neon&#x27;s approximate team-level HC1 SE inflation factor to exact <code>+14.1%</code> (<code>K = 18</code>) and <code>+15.2%</code> (<code>K = 19</code>).</li>
+<li><strong>Opus 5.5:</strong> Caught <code>degree1</code> singleton Team 70; noted <code>HC3</code> returns <code>NaN</code> on full <code>i.mdegree</code> due to $h_{ii}=1$; caught that Results para 18 explicitly states one-tailed 5% while Table 1 caption/para 27 omit &quot;one-tailed&quot;; spotted text typo &quot;columns 8 and 12&quot; in <code>PMC12757037</code>; challenged Neon&#x27;s premature claim that <code>i.mdegree</code> effects were purely mechanical before running the common-support test.</li>
+<li><strong>Sol 6.2:</strong> Identified that only <strong>5</strong> of 9 Group 1 teams share an <code>mdegree</code> cell with a Group 3 team (<code>28, 36, 39, 42, 94</code>); documented Team 33&#x27;s <code>1/3</code> partial response; verified exact counts of two-tailed flips (<code>14</code> <code>neg10s</code> + 1 NA, <code>5</code> <code>pos10s</code>); verified that unweighted <code>center</code> and <code>01_Data_Prep.Rmd:328</code> <code>t2</code> reparameterization do not alter ideology estimates.</li>
+<li><strong>Outcome:</strong> Reconciled into <a href="step1_audit.md"><code>step1_audit.md</code></a> with consensus co-primary estimands (Col 3 <code>group3 − group1</code> and Col 1 <code>proindex</code>).</li>
+</ul>
+<hr>
+<h2>Step 2 — Pre-Specified Robustness Plan (Locked Before Execution)</h2>
+<ul>
+<li><strong>Agreements:</strong> Agreed to consolidate Neon&#x27;s 22 draft checks into 12 non-redundant core checks (<code>S1–S12</code>) plus 4 clearly separated supplementary archive bug-fix audits (<code>B1–B4</code>), report Column 2 (<code>p56 − p12</code>) systematically alongside Co-primaries, and use equal-team-weighted standardized effect sizes across scale comparisons.</li>
+<li><strong>Concrete changes driven by Opus 5.5 &amp; Sol 6.2:</strong></li>
+<li><strong>Factual pre-run corrections:</strong> Corrected <code>proindex &lt;= 3</code> vs. <code>&gt;= 5</code> group counts (<code>9</code> vs. <code>26</code>, not <code>10</code> vs. <code>25</code>); caught that <code>scale == 0</code> drops 25 whole teams (<code>G = 46</code>); caught <code>std</code> has 3 NAs and raw precision weighting confounds scale; caught Team 42 has 0 <code>stock</code> models; corrected literal <code>mdegree</code> labels (<code>20</code> = other, <code>40</code> = mixed).</li>
+<li><strong>Fairness / pro-defense additions:</strong> Added <strong><code>S8a</code></strong> (<code>group3</code> vs. rest, Table S8 defense), <strong><code>S6c</code></strong> (within-IV midrank/AUC monotonicity check), <strong><code>S9</code></strong> (clean individual researcher–model dyads, Table S10), <strong><code>S4b</code></strong> (within-IV SD scaling <em>without</em> centering to avoid implicitly adjusting IV mix), <strong><code>B2</code></strong> (specification-curve reconstruction), <strong><code>B3</code></strong> (leave-one-team-out additive 8-dummy Table 2 check), and <strong><code>B4</code></strong> (Table S9 <code>oldimm</code> fix).</li>
+<li><strong>Disagreements preserved transparently pre-run:</strong> Neon&#x27;s directional &quot;attenuates&quot; priors were broadened to explicit two-sided/open predictions where Opus 5.5 and/or Sol 6.2 disagreed:</li>
+<li><code>S1</code> confounding split (Neon expected Teams 33 &amp; 47 to explain nearly all of the jump; Opus estimated 50–67%; Sol kept open).</li>
+<li><code>S4</code> scale harmonization <code>t</code>-stat direction (Neon predicted weakening; Opus &amp; Sol warned <code>t</code>-stats could <em>increase</em> as noisy denominator variance shrinks — which indeed occurred on Col 3 under <code>S4</code> relative to full baseline and on Cols 1–2 under <code>S6b</code>, with mixed shifts elsewhere).</li>
+<li><code>S11a</code> equal-model weights <code>w = 1</code> (Neon predicted attenuation via Team 42; Opus noted upweighting Pro-imm Teams 13 &amp; 101 makes net direction uncertain).</li>
+<li><code>S6a/S6c</code> medians/ranks and <code>S10d</code> signed significance kept open.</li>
+<li><strong>Outcome:</strong> Locked in <a href="robustness_plan.md"><code>robustness_plan.md</code></a> prior to writing <code>analysis.R</code>.</li>
+</ul>
+<hr>
+<h2>Step 3 — Clean-Start Implementation &amp; Verification Audit</h2>
+<ul>
+<li><strong>Agreements:</strong> Sol 6.2 ran an isolated <code>Rscript --vanilla analysis.R</code> clean-start execution (exit code <code>0</code>, relative paths only) and reproduced all four initial outputs byte-for-byte; both Sol 6.2 and Opus 5.5 independently verified the core Table 1 reproduction (<code>max diff &lt; 5e-08</code>), <code>S1</code> decomposition, <code>S3</code> CR2/HC1 math, and <code>B1–B4</code> audit results.</li>
+<li><strong>Critical bugs &amp; fairness issues caught (and fixed before Step 4):</strong></li>
+</ul>
+<ol>
+<li><strong><code>iv_w_cuts</code> grouping bug (<code>analysis.R:105–112</code>, caught independently by Opus 5.5 and Sol 6.2):</strong> The initial script grouped only by <code>iv_type</code> rather than <code>(iv_type, teamid)</code> before assigning <code>1/n()</code>, passing constant model weights into <code>w_quantile_first()</code> instead of the locked equal-team weights. Fixing this shifted 24 negative and 15 positive tail indicators (exact equal-team cutoffs: <code>stock -0.026 / +0.01041</code>, <code>flow -0.17891 / +0.163</code>, <code>changeflow -0.37979 / +0.050</code>) and <strong>materially changed the <code>S12</code> <code>group3</code> vs. rest negative-tail result</strong> from <code>-10.3 pp (p = 0.039)</code> down to <strong><code>-4.1 pp (p = 0.205)</code></strong>. Both team-weighted (primary) and model-weighted (sensitivity) rows are now reported transparently.</li>
+<li><strong>Two-way Team 33 fragility under <code>S2a</code> CR2 (caught by Opus 5.5):</strong> Neon&#x27;s initial Step 3 draft characterized the <code>S2a</code> attenuation (<code>+0.085 → +0.041, CR2 p = 0.254</code>) too strongly as a clean null. Opus 5.5 verified in R that dropping partial-response <strong>Team 33 alone</strong> (<code>1/3</code> members observed, <code>mean_ame = -0.268</code>) moves <code>S2a CR2</code> Col 3 back up to <strong><code>+0.0598 (p = 0.0598)</code></strong> (and complete-68 teams to <code>+0.0601, p = 0.0584</code>), whereas dropping both Teams 33 &amp; 42 gives <code>+0.0341 (p = 0.087)</code>. Added explicit <code>S2a_drop33_CR2</code>, <code>S2a_comp68_CR2</code>, and <code>S2a_drop3342_CR2</code> rows to <code>analysis.R</code> and recalibrated the verdict to emphasize <strong>two-way fragility and imprecision</strong>.</li>
+<li><strong><code>S9c</code> pre-imputation dyad covariates &amp; <code>S9e</code> count label (caught by Sol 6.2):</strong> Initial <code>S9c</code> filtered on post-imputation <code>stats_i</code>/<code>topic_i</code> instead of truly observed <code>stats_old</code>/<code>topic_old</code> (<code>2,502</code> dyads, <code>142</code> researchers, <code>70</code> teams), and <code>S9e</code> hardcoded <code>2,626</code> instead of <code>2,568</code> dyads. Fixed in <code>analysis.R</code> with runtime <code>stopifnot()</code> assertions.</li>
+<li><strong>Standardized-effect denominator drift, <code>n_models</code> overloading, &amp; figure clarity (caught by Opus 5.5 &amp; Sol 6.2):</strong> Replaced subset-specific outcome SDs with one fixed 71-team reference SD per outcome family (<code>0.0807</code> for raw <code>ame</code>, etc.); split <code>n_models</code> into explicit <code>est_unit</code>, <code>n_obs_used</code>, and <code>n_models_contrib</code> columns; faceted Panel A of <code>robustness.png</code> to separate <code>S8</code> alternative group estimands from the same Col 3 contrast; added exact equal-team base rates programmatically to Panel C; noted <code>03_Robustness.do:1085</code>&#x27;s malformed Stata conditional in <code>B2</code>.</li>
+</ol>
+<ul>
+<li><strong>Outcome:</strong> Updated <a href="analysis.R"><code>analysis.R</code></a> re-executed cleanly (<code>Rscript --vanilla analysis.R</code>, exit code <code>0</code>, all assertions passing), regenerating all CSVs and <a href="robustness.png"><code>robustness.png</code></a>.</li>
+</ul>
+<hr>
+<h2>Step 4 — Final Report, Numeric Verification &amp; Verdict Sign-Off</h2>
+<ul>
+<li><strong>Independent Step 4 replay &amp; spot-checks:</strong></li>
+<li><strong>Sol 6.2</strong> replayed the updated <code>analysis.R</code> in memory and verified exact matches across all 21 Table 1 rows, 393 robustness rows, and 1,278 LOTO rows, confirming all Step 3 fixes (<code>S10c</code>/<code>S12</code> team-weighted cutoffs, Team 33 CR2 checks, <code>S9c</code> <code>2,502</code> observed dyads / <code>70</code> teams, <code>S9e</code> <code>2,568</code> dyads, and <code>B1–B4</code>).</li>
+<li><strong>Opus 5.5</strong> spot-checked ~120 rows across <code>robustness_results.csv</code> and <code>loto_results.csv</code> and audited the verdict&#x27;s statistical fairness and precision.</li>
+<li><strong>Final corrections applied prior to sign-off:</strong></li>
+<li><strong>Verdict calibration (Opus 5.5 &amp; Sol 6.2):</strong> Tightened the verdict into three crisp sentences and reframed <code>S12</code> explicitly as <strong>inconclusive rather than cleanly null</strong> (noting all nine <code>S12</code> tests have <code>p = 0.183–0.976</code> while the Col 3 point estimate remains positive at <code>std +0.625</code> with a 95% CI spanning zero to effects larger than published).</li>
+<li><strong>Precision &amp; rounding fixes (Opus 5.5 &amp; Sol 6.2):</strong> Corrected Team 28 / Baseline LOTO max (<code>+0.1006</code>, not <code>+0.1010</code>), fixed raw 71-team AME SD rounding (<code>0.0807</code>, including programmatically in <code>robustness.png</code> caption), fixed B1 description (<code>75 models across 5 teams: 4 completely + 1 row from Team 64</code>), gave S9 dyad counts in display order (<code>2,680 / 2,712 / 2,502 / 2,568</code>), clarified <code>S3</code> Baseline CR2 Col 4 stays <code>p = 0.047</code>, qualified <code>S4</code>/<code>S6b</code> mixed <code>t</code>-stat shifts (including <code>S4a</code> vs. its same-sample stock+flow raw comparator <code>p = 0.00053 → 0.00312</code>), separated <code>S10c</code> <code>i.mdegree</code> (<code>p = 0.076–0.621</code>) from <code>S12</code> (<code>p = 0.183–0.976</code>), removed unverified <code>flow</code>-interval attribution in §3.2, and tempered the <code>B3</code> single-team-cell attribution wording.</li>
+<li><strong>Final Multi-Model Status:</strong></li>
+<li><strong>Gemini 4 Neon:</strong> Signed off; all Step 4 fixes implemented, <code>analysis.R</code> re-run cleanly, <code>report.html</code> rendered.</li>
+<li><strong>Claude Opus 5.5:</strong> Conditional sign-off satisfied (all requested numeric/wording edits applied and recorded nuance preserved verbatim in <a href="report.md"><code>report.md</code></a> §4).</li>
+<li><strong>GPT-6.2 Sol:</strong> Conditional sign-off satisfied (all requested numeric/wording edits applied and recorded nuance preserved verbatim in <a href="report.md"><code>report.md</code></a> §4).</li>
+</ul>
+</main>
+</body>
+</html>

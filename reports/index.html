@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What the agents produced: backup runs, compared</title>
+<title>What the agents produced — ReproHack Münster</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,10 +32,10 @@
 </head>
 <body>
 <main>
-<p class="marker">FORRT AI in Metascience · hands-on session</p>
+<p class="marker">ReproHack Münster · worked examples</p>
 <h1>What the agents produced</h1>
-<p class="lead">Every coding agent got the same prompt for each case. Here are their reports, with the scripts and figures behind them. Open two reports for the same case side by side, and look for where they disagree.</p>
-<p class="quiet">The agents ran unattended on 28–29 September 2026, from the prompts on the <a href="../">session page</a>. Afterwards, each agent turned its own <code>report.md</code> into the HTML report linked here. Each folder also holds the agent's scripts and outputs. For the runs from 28 September (cases A and B with Claude Fable, Codex and DeepSeek), rerunning the agent's own script reproduced every number in its Markdown report. The strengths and weaknesses are my reading of each report.</p>
+<p class="lead">Four single coding agents got the same prompt for each case in September 2026. For Case C, a fifth row adds a December 2026 multi-model aligned run (Gemini 4 Neon + Claude Opus 5.5 + GPT-6.2 Sol). Open two reports side by side and look for where they disagree.</p>
+<p class="quiet">The single-agent runs ran unattended on 28–29 September 2026 from the original FORRT hands-on prompts. The multi-model Case C run ran on 1 December 2026 in an isolated copy of the replication package, blinded to the earlier runs and external critiques. Each folder holds the scripts, tables and figures behind the report. The strengths and weaknesses are my reading of each report.</p>
 
 <h2>Case A · "Female hurricanes are deadlier than male hurricanes"</h2>
 <p class="quiet">Jung et al. (2014), <a href="https://doi.org/10.1073/pnas.1402786111">PNAS</a>. Task: reproduce the main result, then test how robust it is. The data's documentation (from the DHARMa R package) describes one variable wrongly: <code>ZMinPressure_A</code> is scaled from the original pressure values, not the updated ones.</p>
@@ -83,7 +83,7 @@
 </table>
 <p class="quiet">Once the outcome and the skin-tone contrast are lined up, the four agents agree: a modest association that holds across their own checks, near the middle of the 29 teams.</p>
 
-<h2>Case C · Does researchers' ideology shape their findings?</h2>
+<h2 id="case-c">Case C · Does researchers' ideology shape their findings?</h2>
 <p class="quiet">Borjas &amp; Breznau (2026), <a href="https://doi.org/10.1126/sciadv.adz7173">Science Advances</a>. Published in January 2026, so the models do not know it well. The agents got the authors' replication package and were told not to search for comments on the paper.</p>
 <table>
 <tr><th>Agent</th><th>Time</th><th>Strengths</th><th>Weaknesses</th><th>Files</th></tr>
@@ -101,18 +101,28 @@
 <td class="links"><a href="ideology-codex/report.html">report</a> · <a href="https://github.com/LukasWallrich/ai-metascience-hands-on/tree/main/reports/ideology-codex">files</a></td></tr>
 <tr><td>DeepSeek Flash<br><span class="quiet">via OpenCode</span></td><td>6.5 min</td>
 <td>An exact reproduction, including R² values and a mismatch between the paper's significance stars and its p values.</td>
-<td>Concluded that the claim "holds up". It read the result's dependence on the discipline controls as support for the paper.</td>
+<td>Concluded that the claim "holds up". It dropped all controls (unadjusted +0.0504, p = .123) and read the contrast with the discipline-adjusted result as consistent with the paper.</td>
 <td class="links"><a href="ideology-deepseek/report.html">report</a> · <a href="https://github.com/LukasWallrich/ai-metascience-hands-on/tree/main/reports/ideology-deepseek">files</a></td></tr>
 </table>
 <details>
-<summary>What the replicators found (spoiler: read after looking at the reports)</summary>
+<summary>December 2026 multi-model aligned run (spoiler: read after looking at the single-agent reports)</summary>
+<table>
+<tr><th>Agent</th><th>Setup</th><th>Strengths</th><th>Weaknesses</th><th>Files</th></tr>
+<tr><td><strong>Multi-model aligned</strong><br><span class="quiet">Neon xhigh + Opus 5.5 + Sol 6.2 · 1 Dec 2026</span></td><td>4 steps<br><span class="quiet">8 reviews</span></td>
+<td>Decomposed the 4 singleton discipline cells (72–77% of the jump across the three mean-AME coefficients when discipline FEs are added) and tested non-singleton controls + CR2 (Col 3 +0.085 → +0.041, p = .25; Col 1 −0.001, p = .96). Cross-model review caught a real weighting bug in its own script (p = .039 → .205), uncovered supplementary archive bugs, and stopped itself from overclaiming against the authors (two-way Team 33 sensitivity; inconclusive rather than cleanly null).</td>
+<td>Much slower and denser (393-row robustness sweep) than a single run; requires structured coordination and careful reading to distil into a short report.</td>
+<td class="links"><a href="ideology-multimodel/report.html">report</a> · <a href="ideology-multimodel/alignment_log.html">alignment log</a> · <a href="ideology-multimodel/analysis.R">script</a></td></tr>
+</table>
+</details>
+<details>
+<summary>What the human replicators found (spoiler: read after looking at the reports)</summary>
 <ul>
-<li>A replication report from the Institute for Replication (<a href="https://www.econstor.eu/bitstream/10419/341575/1/I4R-DP303.pdf">Auspurg &amp; Brüderl, 2026, I4R DP 303</a>) points to the four single-team discipline codes: they absorb 80 estimates from four teams that go against the hypothesis.</li>
-<li>Merge those four codes, and the per-point ideology effect falls from 0.011 (p = .06) to 0.001 (p = .94). The pro–anti contrast that all four agents chose as the main result falls from 0.085 (p = .008) to 0.044 (p = .23) (my calculation).</li>
+<li>A replication report from the Institute for Replication (<a href="https://doi.org/10.31222/osf.io/4sepa_v1">Auspurg &amp; Brüderl, 2026, MetaArXiv</a> / <a href="https://www.econstor.eu/bitstream/10419/341575/1/I4R-DP303.pdf">I4R DP 303</a>) points to the four single-team discipline codes: they absorb 80 estimates from four teams whose results collectively cut against the hypothesis.</li>
+<li>Merge those four codes, and the per-point ideology effect falls from 0.011 (p = .06) to 0.001 (p = .94). The pro–anti contrast that all four single agents chose as the main result falls from 0.085 (p = .008) to 0.044 (p = .23) (my calculation).</li>
 <li>Dropping the regression weights, or using the original study's standardised estimates, also removes the per-point effect.</li>
-<li>The authors reply that their discipline coding is a theory-driven choice (<a href="https://www.econstor.eu/bitstream/10419/341576/1/I4R-DP304.pdf">Borjas &amp; Breznau, 2026, I4R DP 304</a>).</li>
+<li>The authors reply that their discipline coding is a theory-driven choice (<a href="https://doi.org/10.31222/osf.io/rhvqk_v2">Borjas &amp; Breznau, 2026, MetaArXiv</a> / <a href="https://www.econstor.eu/bitstream/10419/341576/1/I4R-DP304.pdf">I4R DP 304</a>).</li>
 </ul>
-<p class="quiet">Two agents saw the single-team codes. None tested whether they change the result.</p>
+<p class="quiet">Two single agents saw the single-team codes and none tested them. The aligned multi-model run tested them directly, caught a bug in its own code, and flagged two-way sensitivity.</p>
 </details>
 
 <p class="quiet" style="margin-top:3rem;">Lukas Wallrich, Birkbeck, University of London. <a href="../">Session page</a> · <a href="../slides/">Slides</a></p>
