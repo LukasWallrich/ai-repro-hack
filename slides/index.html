@@ -235,20 +235,23 @@
           <p data-cid="e-01b20abc" class="small" style="margin:0.5em 0 0 0;">Every team here starts with a <strong>ReproAI</strong> report instead of spending Day 1 on broken paths.</p>
         </div>
         <div data-cid="e-baf71efa" class="card accent fragment" data-fragment-index="1">
-          <div data-cid="e-ecb0a10e" class="label">Analytical robustness · the real problem</div>
-          <p data-cid="e-525644a9" class="small" style="margin:0;">Even across independent <em>human</em> reanalyses of the same data, only <strong>34%</strong> gave very similar results <cite key="aczel2026" parens></cite>.</p>
-          <p data-cid="e-11b6acbf" class="small" style="margin:0.5em 0 0 0;">Whether AI can help us test robustness well &mdash; and how cyborg teams compare with humans &mdash; is what this week explores.</p>
+          <div data-cid="e-ecb0a10e" class="label">Analytical robustness · early days</div>
+          <p data-cid="e-525644a9" class="small" style="margin:0;">Multi-agent pipelines already match human majority verdicts on <strong>50 of 60</strong> papers <cite key="ma2026" parens></cite> and map full analytical multiverses <cite key="bertran2026" parens></cite>.</p>
+          <p data-cid="e-11b6acbf" class="small" style="margin:0.5em 0 0 0;">Yet LLM-built multiverses are narrower than human crowds <cite key="kropff2026" parens></cite>: how cyborg teams compare with human teams is what this week explores.</p>
         </div>
       </div>
-      <p data-cid="e-bc79f247" class="tiny fragment" data-fragment-index="2" style="margin-top:0.7em;">Note: this needs agents. Earlier chatbot-era autonomous runs lagged badly <cite key="brodeur2026" parens></cite>.</p>
+      <p data-cid="e-bc79f247" class="tiny fragment" data-fragment-index="2" style="margin-top:0.7em;">Note: this needs agents. Earlier autonomous runs lagged badly on both reproduction and robustness checks <cite key="brodeur2026" parens></cite>.</p>
       <aside class="notes">
         11:32 (4 min). Contrast Brodeur et al. (2026, PNAS): with earlier setups, human-only (~94%) and AI-assisted (~91%) beat
-        autonomous AI-led (37%). With coding agents executing R/Stata/Python directly, Inbar & Tannenbaum (2026) reached 86% agreement
-        with human SCORE audits and were right 87% of the time in disagreements (often catching human pipeline bugs).
-        Xu & Yang (2026) reproduced 234 of 254 studies with accessible packages (92.1%) across 384 political science papers.
+        autonomous AI-led (37%), and AI-led teams also proposed weaker robustness checks. With coding agents executing R/Stata/Python directly,
+        Inbar & Tannenbaum (2026) reached 86% agreement with human SCORE audits (right 87% of the time in disagreements), and Xu & Yang (2026)
+        reproduced 234 of 254 studies with accessible packages (92.1%) and also ran standardised IV diagnostics across replicated models.
         Here, Luke's ReproAI workflow (Claude Code + uniGPT DeepSeek V4 Flash against REPRO_STANDARDS.md) already generated computational
         starting reports across the nominated targets — catching real issues like printed CI sign errors and non-reproducible columns —
-        so the next two and a half days focus on robustness. (Note: distinct from Xu & Yang's public ReproAI Prep package-prep plugin at reproai.org.)
+        so the next two and a half days focus on robustness.
+        On AI for robustness: PaperRobust (Ma et al., 2026) matched human majority verdicts on 50/60 papers (75.2% vs 71.6% support across 306 reanalyses);
+        Bertran et al. (2026, PNAS) showed AI analyst agents map real analytical multiverses; and Kropff, van Beek & Verheyen (2026 — Steven is in the room!)
+        found LLMs capture core preprocessing checks reliably but produce narrower multiverses than crowdsourced human experts.
       </aside>
     </section>
 

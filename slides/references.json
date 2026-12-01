@@ -1,20 +1,20 @@
 {
-  "aczel2026": {
-    "authors": "Aczel, B., Szaszi, B., Clelland, H. T., ... Nosek, B. A.",
-    "year": 2026,
-    "title": "Investigating the analytical robustness of the social and behavioural sciences",
-    "journal": "Nature",
-    "volume": "652",
-    "issue": "8108",
-    "pages": "135–142",
-    "doi": "10.1038/s41586-025-09844-9"
-  },
   "auspurg2026": {
     "authors": "Auspurg, K., & Brüderl, J.",
     "year": 2026,
     "title": "Fragile evidence for an ideological bias in the production of research findings: Comment on Borjas and Breznau",
     "publisher": "I4R Discussion Paper No. 303 / MetaArXiv",
     "doi": "10.31222/osf.io/4sepa_v1"
+  },
+  "bertran2026": {
+    "authors": "Bertran, M., Fogliato, R., & Wu, Z. S.",
+    "year": 2026,
+    "title": "Many AI analysts, one dataset: Navigating the agentic data science multiverse",
+    "journal": "Proceedings of the National Academy of Sciences",
+    "volume": "123",
+    "issue": "29",
+    "pages": "e2606495123",
+    "doi": "10.1073/pnas.2606495123"
   },
   "borjas2026": {
     "authors": "Borjas, G. J., & Breznau, N.",
@@ -77,12 +77,12 @@
     "pages": "8782–8787",
     "doi": "10.1073/pnas.1402786111"
   },
-  "kohler2026": {
-    "authors": "Kohler, B., Zollikofer, D., Einsiedler, J., Hoyle, A., & Ash, E.",
+  "kropff2026": {
+    "authors": "Kropff, A., van Beek, T., & Verheyen, S.",
     "year": 2026,
-    "title": "Read the Paper, Write the Code: Agentic Reproduction of Social-Science Results",
-    "publisher": "arXiv:2604.21965",
-    "url": "https://arxiv.org/abs/2604.21965"
+    "title": "Multiverse Analysis in the Age of Large Language Models",
+    "publisher": "FORRT AI in Metascience 2026",
+    "url": "https://forrt.org/ai-metascience/"
   },
   "litvak2026": {
     "authors": "Litvak, P.",
@@ -90,6 +90,13 @@
     "title": "AI Peer Review Benchmark",
     "publisher": "Robyn Dawes Institute",
     "url": "https://github.com/Dawes-Institute/ai-peer-review-benchmark"
+  },
+  "ma2026": {
+    "authors": "Ma, Q., Nguyen, B., Mansoor, I. K., ... Rajtmajer, S.",
+    "year": 2026,
+    "title": "PaperRobust: A multi-agent framework for assessing analytical robustness",
+    "publisher": "FORRT AI in Metascience 2026",
+    "url": "https://forrt.org/ai-metascience/"
   },
   "nguyen2026": {
     "authors": "Nguyen, B., Soós, D., Ma, Q., ... Jiang, M.",
