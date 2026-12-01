@@ -454,18 +454,22 @@
     <section class="pad">
       <p class="marker">Case C · multi-model run (Neon + Opus 5.5 + Sol 6.2)</p>
       <h2>What three aligned models caught</h2>
-      <ul class="small" style="margin-top:0.35em;">
-        <li><strong>Matched the human replicators:</strong> dropping those 4 singleton teams explains <strong>72&ndash;77%</strong> of the jump across the three mean-AME estimates when discipline controls are added; non-singleton controls + small-sample SEs halve the pro&ndash;anti gap (+0.085 &rarr; +0.041, p = .25) and zero the slope (&minus;0.001, p = .96).</li>
-        <li><strong>Caught its own weighting bug:</strong> Opus and Sol independently spotted a missing grouping variable in Neon's R script, shifting a tail check from p = .039 to p = .205.</li>
-        <li><strong>Stopped itself overclaiming:</strong> Opus flagged sensitivity to one partial-response team (gap back to +0.060, p = .060), keeping the clean benchmark <strong>inconclusive</strong> rather than null.</li>
+      <ul class="small" style="margin-top:0.25em;">
+        <li><strong>Matched the human replicators:</strong> those 4 singleton teams explain <strong>72&ndash;77%</strong> of the mean-AME jump from discipline controls; non-singleton controls + small-sample SEs halve the pro&ndash;anti gap (+0.085 &rarr; +0.041, p = .25) and zero the slope (&minus;0.001, p = .96).</li>
+        <li><strong>Caught its own weighting bug:</strong> Opus and Sol spotted a missing grouping variable in Neon's R script, moving a tail check from p = .039 to p = .205.</li>
+        <li><strong>Stopped itself overclaiming:</strong> Opus flagged sensitivity to one partial-response team (gap +0.060, p = .060), keeping the clean benchmark <strong>inconclusive</strong> rather than null.</li>
       </ul>
-      <p class="tiny" style="margin-top:0.65em;">4 steps, 8 cross-model reviews, blinded to earlier runs and critiques. <a href="../reports/ideology-multimodel/report.html" target="_blank">Report</a> · <a href="../reports/ideology-multimodel/alignment_log.html" target="_blank">Alignment log</a></p>
+      <div class="callout" style="margin-top:0.55em; font-size:0.72em;">
+        <strong>The warning &mdash; valid bloat:</strong> 1,604 lines of R, 393 robustness rows, 40 KB report. Undirected AI builds an exhaustive dossier; <strong>human taste</strong> is needed in scoping and editing.
+      </div>
+      <p class="tiny" style="margin-top:0.45em;">4 steps, 8 cross-model reviews, blinded to earlier runs and critiques. <a href="../reports/ideology-multimodel/report.html" target="_blank">Report</a> · <a href="../reports/ideology-multimodel/alignment_log.html" target="_blank">Alignment log</a></p>
       <aside class="notes">
         12:04 (5 min). Switch briefly to T3 Code to show the real multi-model thread and its parallel Opus 5.5 / Sol 6.2 audits.
         Highlight three wins: (1) actually tested the singleton cells (plus uncovered supplementary archive bugs: inverted peer weights in
         Tables S3–S4 and spec-curve label collisions), (2) caught its own coding bug before reporting (without review, p = .039 would have
         shipped), and (3) protected fairness toward the authors by refusing an overly tidy "null" label.
-        Also note the trade-off honestly: 4 stages and a 393-row sweep still require human judgement to distil into a readable paper.
+        Land the warning clearly: every number in that 393-row sweep is valid, yet left undirected the AI produced a dense audit dossier
+        rather than a readable journal report. Human taste — in scoping upfront or editing afterwards — is what turns valid bloat into science.
       </aside>
     </section>
 
@@ -558,7 +562,7 @@
       <div class="bigpic">
         <div>
           <h3>Redundant?</h3>
-          <p>Routine checks get cheap. Value shifts to judgement, theory, and responsibility <cite key="epskamp2026" parens></cite>.</p>
+          <p>Routine checks get cheap. Value shifts to judgement, taste, theory, and responsibility <cite key="epskamp2026" parens></cite>.</p>
         </div>
         <div>
           <h3>Slop?</h3>
